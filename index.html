@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mixie Realty — AI-Native Real Estate Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* ── Royal Blue Base ── */
+    --ink:   #1a2d6b;   /* primary page background  */
+    --ink-2: #1e3278;   /* nav, footer, card surface */
+    --ink-3: #22388a;   /* elevated / hover surface  */
+    --ink-4: #2a4099;   /* lightest surface layer    */
+
+    /* ── Cerulean Estate accent ── */
+    --blue:        #4db3d4;
+    --blue-light:  #7dd4ea;
+    --blue-bright: #a8e8f7;
+    --blue-dim:    rgba(77,179,212,0.20);
+    --blue-border: rgba(125,212,234,0.35);
+    --blue-glow:   rgba(77,179,212,0.15);
+
+    /* ── High-Contrast Text (white-based for royal blue bg) ── */
+    --text-primary:   #ffffff;
+    --text-secondary: rgba(255,255,255,0.82);
+    --text-muted:     rgba(255,255,255,0.52);
+
+    /* ── Gold — premium accent only ── */
+    --gold:       #e2c06a;
+    --gold-light: #f0d48a;
+
+    /* ── Legacy aliases ── */
+    --parchment: #ffffff;
+    --white:     #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ink);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 64px;
+    background: rgba(26,45,107,0.97);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--blue-border);
+    transition: background 0.3s;
+  }
+  .nav-logo {
+    text-decoration: none; display: flex; align-items: center; flex-shrink: 0;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; font-weight: 400; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-secondary);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue-bright); }
+  .nav-cta {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink); background: var(--blue-light);
+    padding: 0.5rem 1.2rem; border-radius: 2px; text-decoration: none;
+    transition: background 0.2s; white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--blue-bright); }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer;
+    padding: 4px; background: none; border: none;
+  }
+  .hamburger span {
+    display: block; width: 22px; height: 1.5px; background: var(--text-primary);
+    transition: 0.3s;
+  }
+  .mobile-menu {
+    display: none; position: fixed; top: 64px; left: 0; right: 0; bottom: 0;
+    background: var(--ink-2); z-index: 99; padding: 2rem 5vw;
+    flex-direction: column; gap: 0; overflow-y: auto;
+  }
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+  }
+  .mobile-menu a {
+    font-size: 1.1rem; font-weight: 300; letter-spacing: 0.06em;
+    color: var(--text-primary); text-decoration: none;
+    padding: 1rem 0; border-bottom: 1px solid var(--blue-border);
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--blue-bright); }
+  .mobile-menu .mob-cta {
+    margin-top: 1.5rem; display: inline-block; width: 100%; text-align: center;
+    background: var(--blue-light); color: var(--ink); font-size: 0.8rem;
+    letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+    padding: 1rem; border-radius: 2px;
+  }
+
+  .nav-links a.active { color: var(--blue-bright); }
+  .nav-links a.active::after {
+    content: ''; display: block; height: 1px;
+    background: var(--blue-bright); margin-top: 2px;
+  }
+
+  /* ── SECTIONS ── */
+  section { display: none; }
+  section.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 5vw 8vh;
+    position: relative; overflow: hidden;
+    background: var(--ink);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 65% 25%, rgba(77,179,212,0.22) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 45% at 15% 75%, rgba(125,212,234,0.12) 0%, transparent 55%),
+      linear-gradient(160deg, #1a2d6b 0%, #1e3278 50%, #1a2d6b 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.06;
+    background-image:
+      linear-gradient(rgba(77,179,212,1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(77,179,212,1) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 780px; }
+  .eyebrow {
+    font-size: 0.7rem; font-weight: 400; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--blue-bright); margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--blue-bright); }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    font-weight: 300; line-height: 1.1;
+    color: var(--text-primary); margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-sub {
+    font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+    font-weight: 300; line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 560px; margin-bottom: 2rem;
+  }
+  .hero-support {
+    font-size: 0.75rem; color: var(--text-muted);
+    line-height: 1.6; max-width: 500px; margin-top: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 0; }
+  .btn-primary {
+    display: inline-block; padding: 0.85rem 2rem;
+    background: var(--blue-light); color: var(--ink);
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; text-decoration: none;
+    border-radius: 2px; transition: background 0.2s;
+    cursor: pointer; border: none;
+  }
+  .btn-primary:hover { background: var(--blue-bright); }
+  .btn-outline {
+    display: inline-block; padding: 0.85rem 2rem;
+    background: transparent; color: var(--text-primary);
+    font-size: 0.75rem; font-weight: 400; letter-spacing: 0.12em;
+    text-transform: uppercase; text-decoration: none;
+    border: 1px solid var(--blue-border); border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--blue-bright); color: var(--blue-bright); }
+
+  /* ── CONTENT SECTIONS ── */
+  .sect { padding: 6rem 5vw; }
+  .sect-narrow { max-width: 720px; margin: 0 auto; }
+  .sect-label {
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--blue-bright); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .sect-label::before { content: ''; display: block; width: 20px; height: 1px; background: var(--blue-bright); }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    font-weight: 300; line-height: 1.15; letter-spacing: -0.01em;
+    color: var(--text-primary); margin-bottom: 1.2rem;
+  }
+  h2 em { font-style: italic; color: var(--gold-light); }
+  h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+    font-weight: 400; color: var(--text-primary); margin-bottom: 0.6rem;
+  }
+  .body-copy {
+    font-size: clamp(0.88rem, 1.3vw, 0.96rem);
+    line-height: 1.75; color: var(--text-secondary); font-weight: 300;
+  }
+  .body-copy + .body-copy { margin-top: 1rem; }
+  .rule {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue-border), transparent);
+    margin: 0;
+  }
+
+  /* ── AI PILLARS ── */
+  .pillars {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px; margin-top: 3rem;
+    border: 1px solid var(--blue-border);
+  }
+  .pillar {
+    padding: 2rem 1.5rem; background: rgba(255,255,255,0.06);
+    border-right: 1px solid rgba(125,212,234,0.18);
+    transition: background 0.3s;
+  }
+  .pillar:last-child { border-right: none; }
+  .pillar:hover { background: var(--blue-glow); }
+  .pillar-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 2.5rem;
+    color: rgba(255,255,255,0.5); line-height: 1; margin-bottom: 0.8rem;
+    font-weight: 300;
+  }
+  .pillar h4 {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--blue-bright); margin-bottom: 0.7rem; font-weight: 500;
+  }
+  .pillar p {
+    font-size: 0.82rem; line-height: 1.65;
+    color: var(--text-secondary); font-weight: 300;
+  }
+
+  /* ── PLATFORM CARDS ── */
+  .cards { display: grid; gap: 1px; margin-top: 3rem; }
+  .card {
+    padding: 2.5rem; background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(125,212,234,0.18);
+    transition: background 0.3s, border-color 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--blue-light), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .card:hover { background: var(--blue-glow); border-color: var(--blue-border); }
+  .card:hover::before { opacity: 1; }
+  .card-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 3.5rem;
+    color: rgba(255,255,255,0.35); line-height: 1; margin-bottom: 1rem;
+    font-weight: 300;
+  }
+  .card h3 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+  .card .body-copy { margin-bottom: 1.2rem; }
+  .ai-tag {
+    display: inline-block; font-size: 0.6rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--blue-bright);
+    border: 1px solid rgba(125,212,234,0.6); padding: 0.25rem 0.6rem;
+    border-radius: 1px; margin-bottom: 0.5rem;
+    background: rgba(77,179,212,0.22);
+  }
+  .ai-copy { font-size: 0.82rem; line-height: 1.6; color: var(--text-secondary); font-weight: 300; }
+
+  @media (min-width: 768px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .card:nth-child(5) { grid-column: 1 / -1; }
+  }
+
+  /* ── AUDIENCE ── */
+  .audience-grid {
+    display: grid; gap: 1px; margin-top: 3rem;
+  }
+  @media (min-width: 600px) { .audience-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .audience-grid { grid-template-columns: repeat(3, 1fr); } }
+  .aud-card {
+    padding: 2rem 1.8rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(125,212,234,0.15);
+    transition: background 0.3s;
+  }
+  .aud-card:hover { background: var(--blue-glow); }
+  .aud-icon {
+    width: 36px; height: 1px; background: var(--blue-light);
+    margin-bottom: 1.2rem;
+  }
+  .aud-card h3 { font-size: 1.1rem; margin-bottom: 0.6rem; }
+  .aud-card .body-copy { font-size: 0.82rem; margin-bottom: 1rem; }
+
+  /* ── OUTCOMES ── */
+  .outcomes {
+    display: grid; gap: 1px; margin-top: 3rem;
+    border: 1px solid var(--blue-border);
+  }
+  @media (min-width: 600px) { .outcomes { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .outcomes { grid-template-columns: repeat(3, 1fr); } }
+  .outcome {
+    padding: 2rem 1.8rem; background: rgba(255,255,255,0.06);
+    border-right: 1px solid rgba(125,212,234,0.15);
+    border-bottom: 1px solid rgba(125,212,234,0.15);
+  }
+  .outcome:hover { background: var(--blue-glow); }
+  .outcome h4 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+    font-weight: 400; color: var(--text-primary); margin-bottom: 0.5rem;
+  }
+  .outcome p { font-size: 0.8rem; line-height: 1.6; color: var(--text-secondary); font-weight: 300; }
+
+  /* ── SCENARIOS ── */
+  .scenarios { display: grid; gap: 1rem; margin-top: 3rem; }
+  @media (min-width: 640px) { .scenarios { grid-template-columns: repeat(2, 1fr); } }
+  .scenario {
+    padding: 1.8rem; border: 1px solid rgba(125,212,234,0.18);
+    background: rgba(255,255,255,0.06); transition: background 0.3s;
+    position: relative;
+  }
+  .scenario:hover { background: var(--blue-glow); }
+  .scenario h4 {
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.05em;
+    color: var(--text-primary); margin-bottom: 0.5rem;
+  }
+  .scenario p { font-size: 0.78rem; line-height: 1.6; color: var(--text-secondary); }
+  .scenario .ai-tag { margin-top: 1rem; }
+
+  /* ── TRUST PILLARS ── */
+  .trust-grid {
+    display: grid; gap: 2rem; margin-top: 3rem;
+  }
+  @media (min-width: 768px) { .trust-grid { grid-template-columns: repeat(3, 1fr); } }
+  .trust-item { padding-top: 1.5rem; border-top: 1px solid var(--blue-border); }
+  .trust-item h4 {
+    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--blue-light); margin-bottom: 0.7rem; font-weight: 400;
+  }
+  .trust-item p { font-size: 0.82rem; line-height: 1.65; color: var(--text-secondary); font-weight: 300; }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    padding: 7rem 5vw;
+    background: linear-gradient(160deg, rgba(77,179,212,0.15) 0%, var(--ink-2) 60%);
+    border-top: 1px solid var(--blue-border);
+    text-align: center;
+  }
+  .final-cta h2 { max-width: 600px; margin: 0 auto 1rem; }
+  .final-cta .body-copy { max-width: 500px; margin: 0 auto 2.5rem; }
+  .final-cta .cta-row { justify-content: center; }
+
+  /* ── PAGE HEROES ── */
+  .page-hero {
+    padding: 120px 5vw 5rem;
+    background: linear-gradient(160deg, rgba(77,179,212,0.18) 0%, var(--ink-2) 70%);
+    border-bottom: 1px solid var(--blue-border);
+    max-width: 800px;
+  }
+  .page-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 300; line-height: 1.1;
+    color: var(--text-primary); margin-bottom: 1rem;
+  }
+  .page-hero .sub {
+    font-size: clamp(0.88rem, 1.4vw, 1rem);
+    line-height: 1.7; color: var(--text-secondary);
+    max-width: 520px; font-weight: 300; margin-bottom: 1.8rem;
+  }
+
+  /* ── CONTACT FORM ── */
+  .form-wrap { max-width: 640px; margin-top: 3rem; }
+  .form-grid { display: grid; gap: 1rem; }
+  @media (min-width: 600px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+  .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-field.full { grid-column: 1 / -1; }
+  label {
+    font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--blue-bright); font-weight: 400;
+  }
+  input, select, textarea {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid var(--blue-border);
+    color: var(--text-primary); font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem; font-weight: 300;
+    padding: 0.8rem 1rem; border-radius: 2px;
+    outline: none; transition: border-color 0.2s;
+    -webkit-appearance: none; appearance: none;
+  }
+  select { cursor: pointer; }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--blue);
+    background: rgba(255,255,255,0.06);
+  }
+  textarea { resize: vertical; min-height: 120px; }
+  select option { background: var(--ink-2); color: var(--text-primary); }
+  .form-support {
+    font-size: 0.75rem; color: var(--text-muted);
+    margin-top: 1rem; line-height: 1.6;
+  }
+
+  /* ── AI FOUNDATION PAGE ── */
+  .ai-function-grid { display: grid; gap: 1px; margin-top: 2.5rem; border: 1px solid var(--blue-border); }
+  @media (min-width: 600px) { .ai-function-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .ai-function-grid { grid-template-columns: repeat(3, 1fr); } }
+  .ai-func {
+    padding: 1.8rem; background: rgba(255,255,255,0.06);
+    border-right: 1px solid rgba(125,212,234,0.15);
+    border-bottom: 1px solid rgba(125,212,234,0.15);
+  }
+  .ai-func:hover { background: var(--blue-glow); }
+  .ai-func h4 {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--blue-bright); margin-bottom: 0.6rem; font-weight: 400;
+  }
+  .ai-func p { font-size: 0.82rem; line-height: 1.6; color: var(--text-secondary); font-weight: 300; }
+
+  /* ── EXPANDABLE SECT (platform modules) ── */
+  .module { border-bottom: 1px solid var(--blue-border); }
+  .module-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 0; cursor: pointer; gap: 1rem;
+  }
+  .module-header h3 { font-size: 1.1rem; font-weight: 400; color: var(--text-primary); }
+  .module-toggle {
+    flex-shrink: 0; width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--blue-light); border-radius: 50%;
+    color: var(--blue-bright); font-size: 1rem; line-height: 1;
+    transition: background 0.2s, color 0.2s;
+  }
+  .module.open .module-toggle { background: var(--blue-light); color: var(--ink); border-color: var(--blue-light); }
+  .module-body { display: none; padding-bottom: 1.5rem; }
+  .module.open .module-body { display: block; }
+
+  /* ── PAGE-LEVEL CONTENT ── */
+  .content-block { margin-bottom: 4rem; }
+  .content-block:last-child { margin-bottom: 0; }
+
+  /* ── ANIMATE IN ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { animation: fadeUp 0.7s ease both; }
+  .fade-in-2 { animation: fadeUp 0.7s ease 0.12s both; }
+  .fade-in-3 { animation: fadeUp 0.7s ease 0.24s both; }
+  .fade-in-4 { animation: fadeUp 0.7s ease 0.36s both; }
+
+  /* ── IN ACTION TAG ── */
+  .in-action-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--blue-bright); margin-top: 1.5rem; cursor: pointer;
+    background: none; border: none; padding: 0; font-family: 'DM Sans', sans-serif;
+    transition: color 0.2s;
+  }
+  .in-action-link:hover { color: var(--text-primary); }
+  .in-action-link::after { content: ' →'; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 3rem 5vw;
+    background: var(--ink-2);
+    border-top: 1px solid var(--blue-border);
+    display: flex; flex-wrap: wrap; gap: 2rem;
+    justify-content: space-between; align-items: center;
+  }
+  .footer-logo { display: flex; align-items: center; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+  .footer-links a {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-secondary); text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--blue-bright); }
+  .footer-copy { font-size: 0.72rem; color: var(--text-muted); width: 100%; }
+
+  /* hero decorative */
+  .hero-line {
+    position: absolute; bottom: 0; left: 5vw; right: 5vw; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue-border), transparent);
+  }
+  .hero-floater {
+    position: absolute; top: 30%; right: 5vw;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(8rem, 18vw, 16rem);
+    font-weight: 300; color: rgba(255,255,255,0.04);
+    line-height: 1; pointer-events: none; letter-spacing: -0.02em;
+    user-select: none;
+  }
+  @media (max-width: 640px) { .hero-floater { display: none; } }
+
+  /* ══ FIXED IMAGE CONTAINERS — all images render as block fills ══ */
+
+  /* Hero photo backdrop */
+  .hero-photo {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center 40%;
+    background-repeat: no-repeat;
+    opacity: 0.22;
+  }
+
+  /* Split: text left, image right */
+  .split { display: grid; grid-template-columns: 1fr; }
+  @media (min-width: 768px) {
+    .split { grid-template-columns: 1fr 1fr; align-items: stretch; }
+    .split.reverse .split-img { order: -1; }
+  }
+  .split-text { padding: 4rem 5vw; display: flex; flex-direction: column; justify-content: center; }
+  .split-img { position: relative; overflow: hidden; min-height: 300px; }
+  @media (min-width: 768px) { .split-img { min-height: 440px; } }
+  .split-img img {
+    width: 100%; height: 100%;
+    display: block;
+    object-fit: cover;
+    min-height: 300px;
+    position: absolute; inset: 0;
+    filter: brightness(0.75) saturate(0.85);
+    transition: transform 0.6s ease;
+  }
+  .split-img:hover img { transform: scale(1.03); }
+  .split-img .img-overlay {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(135deg, rgba(26,45,107,0.45) 0%, transparent 60%);
+  }
+  .split-img .img-caption {
+    position: absolute; bottom: 1rem; left: 1.2rem;
+    font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* Cinematic full-width image band */
+  .img-band { position: relative; overflow: hidden; height: 280px; }
+  @media (min-width: 768px) { .img-band { height: 380px; } }
+  .img-band img {
+    width: 100%; height: 100%; display: block;
+    object-fit: cover; object-position: center 35%;
+    filter: brightness(0.5) saturate(0.8);
+  }
+  .img-band .band-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(26,45,107,0.25) 0%, rgba(26,45,107,0.7) 100%);
+    pointer-events: none;
+  }
+  .img-band .band-text { position: absolute; bottom: 2.5rem; left: 5vw; right: 5vw; max-width: 640px; }
+  .img-band .band-text .eyebrow { margin-bottom: 0.6rem; }
+  .img-band .band-text h2 { font-size: clamp(1.4rem, 3.5vw, 2.4rem); margin-bottom: 0; }
+
+  /* Image-backed card */
+  .img-card {
+    position: relative; overflow: hidden; border-radius: 2px;
+    min-height: 300px; display: flex; flex-direction: column; justify-content: flex-end;
+    cursor: pointer;
+  }
+  .img-card img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    display: block; object-fit: cover;
+    filter: brightness(0.5) saturate(0.75);
+    transition: transform 0.6s ease, filter 0.4s;
+  }
+  .img-card:hover img { transform: scale(1.04); filter: brightness(0.65) saturate(0.85); }
+  .img-card .img-card-overlay {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, rgba(26,45,107,0.95) 0%, rgba(26,45,107,0.2) 55%, transparent 100%);
+  }
+  .img-card .img-card-body { position: relative; z-index: 2; padding: 1.8rem; }
+  .img-card .img-card-body h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+  .img-card .img-card-body p { font-size: 0.78rem; line-height: 1.55; color: var(--text-secondary); }
+
+  /* Inline accent image beside text */
+  .inline-img-wrap { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: start; }
+  @media (min-width: 768px) {
+    .inline-img-wrap { grid-template-columns: 1fr 400px; gap: 4rem; align-items: center; }
+    .inline-img-wrap.flip { grid-template-columns: 400px 1fr; }
+    .inline-img-wrap.flip .inline-img { order: -1; }
+  }
+  .inline-img { position: relative; overflow: hidden; border-radius: 2px; aspect-ratio: 4/3; }
+  .inline-img img {
+    width: 100%; height: 100%; display: block;
+    object-fit: cover; object-position: center;
+    filter: brightness(0.78) saturate(0.88);
+    transition: transform 0.6s ease;
+  }
+  .inline-img:hover img { transform: scale(1.03); }
+  .inline-img .inline-img-overlay {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(135deg, rgba(26,45,107,0.35) 0%, transparent 55%);
+  }
+
+  /* Ensure all images display */
+  img { display: block; max-width: 100%; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="javascript:void(0)" onclick="showPage('home')" style="display:flex;align-items:center;line-height:1;"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="MiXie-OTT" width="66" height="36" style="display:block;" viewBox="0 0 528.573 286.896"><defs><linearGradient id="linear-gradient" x1="0.144" y1="1" x2="0.974" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#ff6501"></stop><stop offset="1" stop-color="#fc0"></stop></linearGradient></defs><g id="Group_5049" data-name="Group 5049" transform="translate(0 0)"><path id="Path_19044" data-name="Path 19044" d="M-476.723-120.286l-46.2,35.526-46.2-35.526L-594.8-140V3.746h25.669V-87.841l25.258,19.3,20.946,16.223,20.946-16.223,25.258-19.3V3.746h25.669V-140ZM-404.85,3.746V-140h-25.669V3.746Zm215.413,0V-140h-25.669V3.746Zm59.347-118.077H-80.6L-66.226-140H-130.09A38.737,38.737,0,0,0-168.7-101.189v66.123A38.737,38.737,0,0,0-130.09,3.746h62.837L-80.6-21.923h-49.49a13.235,13.235,0,0,1-13.142-13.142V-62.172h45.177V-87.841h-45.177v-13.348A13.235,13.235,0,0,1-130.09-114.331Z" transform="translate(594.8 171.83)" fill="#ffffff"></path><g id="Group_5048" data-name="Group 5048" transform="translate(213.463 31.687)"><path id="Path_19045" data-name="Path 19045" d="M470.054-293.563C461.635-281.755,448.9-261.836,448.8-260.4c-.1,1.848,3.7,8.625,18.071,32.343l8.009,13.142h23c12.629,0,23-.205,23-.513s-2.362-4.312-5.236-9.035c-2.978-4.62-6.058-9.857-7.085-11.5-2.054-3.491-16.839-27.62-22.589-36.963-2.053-3.388-6.058-9.754-8.727-14.169C474.469-291.407,472-295,471.7-295A3.2,3.2,0,0,0,470.054-293.563Z" transform="translate(-385.449 358.935)" fill="#ffffff"></path><path id="Path_19046" data-name="Path 19046" d="M388.872-356.522c4.723,7.906,24.95,40.865,28.133,45.9l2.978,4.826L432-318.327c6.571-6.879,13.04-13.553,14.375-14.888l2.259-2.362-6.571-10.473c-3.594-5.75-9.188-15.2-9.125-15.234-.007-.019.089.141-23.321.141H386.1Z" transform="translate(-386.1 361.285)" fill="#ffffff"></path></g><path id="Path_19047" data-name="Path 19047" d="M582.865-388.285c-4.415.616-21.151,5.134-30.289,8.111-11.808,4-37.169,16.839-50.208,25.566-18.482,12.321-29.981,22.075-49.387,41.481a445.5,445.5,0,0,0-70.641,91.689L377-212.4h49.9l3.491-7.5c15.5-32.651,36.039-65.918,56.266-90.765,20.432-25.156,43.432-46.1,66.739-60.579,7.906-4.928,25.669-13.861,31.316-15.607,2.054-.719,3.8-1.437,3.8-1.746C588.512-389,588.1-389,582.865-388.285Z" transform="translate(-172.881 388.87)" fill="url(#linear-gradient)"></path></g><path id="Path_21922" data-name="Path 21922" d="M-216.45-30.06-196.47,0h12.87l-21.42-30.06ZM-229.5-63V0h10.62V-63Zm6.3,9.18h12.69a14.989,14.989,0,0,1,6.39,1.26,9.954,9.954,0,0,1,4.23,3.6,10.3,10.3,0,0,1,1.53,5.76,10.358,10.358,0,0,1-1.53,5.715,9.558,9.558,0,0,1-4.23,3.6,15.468,15.468,0,0,1-6.39,1.215H-223.2v8.82h13.14a27.313,27.313,0,0,0,11.97-2.43,18.861,18.861,0,0,0,7.875-6.84,18.719,18.719,0,0,0,2.835-10.35,18.5,18.5,0,0,0-2.835-10.305,18.974,18.974,0,0,0-7.875-6.8A27.314,27.314,0,0,0-210.06-63H-223.2ZM-158.76.9a25.135,25.135,0,0,0,12.33-2.835,22.525,22.525,0,0,0,8.46-8.415l-8.46-3.33a12.455,12.455,0,0,1-4.86,4.95,14.445,14.445,0,0,1-7.02,1.62,11.893,11.893,0,0,1-6.39-1.62,10.362,10.362,0,0,1-4.005-4.77,17.679,17.679,0,0,1-1.3-7.56,18.2,18.2,0,0,1,1.395-7.56,10.527,10.527,0,0,1,3.96-4.68,11.483,11.483,0,0,1,6.255-1.62,10.366,10.366,0,0,1,5.355,1.35,9.5,9.5,0,0,1,3.6,3.78,12.007,12.007,0,0,1,1.3,5.76,4.781,4.781,0,0,1-.315,1.53,12.728,12.728,0,0,1-.585,1.44l2.97-4.14h-27.99v6.75h36.36q0-.36.045-1.17t.045-1.53a24.635,24.635,0,0,0-2.43-11.385,16.811,16.811,0,0,0-7.065-7.245A23.16,23.16,0,0,0-158.31-42.3a23.482,23.482,0,0,0-11.43,2.655,18.5,18.5,0,0,0-7.515,7.515A23.482,23.482,0,0,0-179.91-20.7,23.613,23.613,0,0,0-177.3-9.36a18.574,18.574,0,0,0,7.425,7.56A22.34,22.34,0,0,0-158.76.9Zm36.63-13.77a5.663,5.663,0,0,1,.945-3.33,6.16,6.16,0,0,1,2.835-2.115,13.4,13.4,0,0,1,4.95-.765,24.132,24.132,0,0,1,6.66.9,19.441,19.441,0,0,1,5.94,2.88v-4.95a11.336,11.336,0,0,0-2.79-2.2,21.173,21.173,0,0,0-5-2.115,25.171,25.171,0,0,0-7.155-.9q-7.74,0-11.97,3.555a11.873,11.873,0,0,0-4.23,9.585,12.684,12.684,0,0,0,1.98,7.2,12.533,12.533,0,0,0,5.31,4.5A17.036,17.036,0,0,0-117.45.9a19.9,19.9,0,0,0,7.065-1.305,13.8,13.8,0,0,0,5.76-4.005,9.929,9.929,0,0,0,2.295-6.66l-1.44-5.4a9.805,9.805,0,0,1-1.44,5.4,9.678,9.678,0,0,1-3.825,3.465A11.627,11.627,0,0,1-114.39-6.39a10.478,10.478,0,0,1-4-.72,5.9,5.9,0,0,1-2.745-2.205A6.26,6.26,0,0,1-122.13-12.87Zm-3.06-17.73q.99-.63,2.79-1.575a20.844,20.844,0,0,1,4.365-1.62,21.32,21.32,0,0,1,5.445-.675,16.171,16.171,0,0,1,3.51.36,8.307,8.307,0,0,1,2.835,1.17,5.314,5.314,0,0,1,1.845,2.07,7.246,7.246,0,0,1,.63,3.24V0h9.54V-29.52a11.207,11.207,0,0,0-2.205-7.02,13.5,13.5,0,0,0-6.165-4.365,25.506,25.506,0,0,0-9-1.485,29.7,29.7,0,0,0-10.26,1.62,44.53,44.53,0,0,0-7.29,3.33Zm42.3-39.6V0h9.81V-70.2Zm16.38,28.8v8.55h23.49V-41.4Zm7.02-14.4V0h9.54V-55.8ZM.27-41.4H-10.17L-23.13-8.91l4.59.27L-31.77-41.4H-42.93L-26.19-4.86-37.08,19.8h10.35Z" transform="translate(524.5 267.096)" fill="#ffffff"></path></svg></a>
+  <ul class="nav-links">
+    <li><a href="javascript:void(0)" onclick="showPage('home')">Home</a></li>
+    <li><a href="javascript:void(0)" onclick="showPage('platform')">Platform</a></li>
+    <li><a href="javascript:void(0)" onclick="showPage('who')">Who We Serve</a></li>
+    <li><a href="javascript:void(0)" onclick="showPage('ai')">AI Foundation</a></li>
+    <li><a href="javascript:void(0)" onclick="showPage('inaction')">In Action</a></li>
+    <li><a href="javascript:void(0)" onclick="showPage('contact')">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="javascript:void(0)" onclick="showPage('contact')">Book a Demo</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="javascript:void(0)" onclick="showPage('home');closeMob()">Home</a>
+  <a href="javascript:void(0)" onclick="showPage('platform');closeMob()">Platform</a>
+  <a href="javascript:void(0)" onclick="showPage('who');closeMob()">Who We Serve</a>
+  <a href="javascript:void(0)" onclick="showPage('ai');closeMob()">AI Foundation</a>
+  <a href="javascript:void(0)" onclick="showPage('builders');closeMob()">Builders & Developers</a>
+  <a href="javascript:void(0)" onclick="showPage('residential');closeMob()">Residential Communities</a>
+  <a href="javascript:void(0)" onclick="showPage('commercial');closeMob()">Commercial Buildings</a>
+  <a href="javascript:void(0)" onclick="showPage('inaction');closeMob()">In Action</a>
+  <a href="javascript:void(0)" onclick="showPage('contact');closeMob()" class="mob-cta">Book a Demo</a>
+</div>
+
+<!-- ══════════════════════════════════
+     HOME PAGE
+══════════════════════════════════ -->
+<section id="home" class="active">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-photo" id="hero-photo" style="background-image:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%271600%27%20height%3D%27900%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27sky%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230d1e4a%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%231a3278%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27glow%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%234db3d4%27%20stop-opacity%3D%270.3%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%234db3d4%27%20stop-opacity%3D%270%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%271600%27%20height%3D%27900%27%20fill%3D%27url%28%23sky%29%27%2F%3E%0A%20%20%3C%21--%20grid%20--%3E%0A%20%20%3Cline%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%2780%27%20y1%3D%270%27%20x2%3D%2780%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27160%27%20y1%3D%270%27%20x2%3D%27160%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27240%27%20y1%3D%270%27%20x2%3D%27240%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27320%27%20y1%3D%270%27%20x2%3D%27320%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27400%27%20y1%3D%270%27%20x2%3D%27400%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27480%27%20y1%3D%270%27%20x2%3D%27480%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27560%27%20y1%3D%270%27%20x2%3D%27560%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27640%27%20y1%3D%270%27%20x2%3D%27640%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27720%27%20y1%3D%270%27%20x2%3D%27720%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27800%27%20y1%3D%270%27%20x2%3D%27800%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27880%27%20y1%3D%270%27%20x2%3D%27880%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27960%27%20y1%3D%270%27%20x2%3D%27960%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271040%27%20y1%3D%270%27%20x2%3D%271040%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271120%27%20y1%3D%270%27%20x2%3D%271120%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271200%27%20y1%3D%270%27%20x2%3D%271200%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271280%27%20y1%3D%270%27%20x2%3D%271280%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271360%27%20y1%3D%270%27%20x2%3D%271360%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271440%27%20y1%3D%270%27%20x2%3D%271440%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271520%27%20y1%3D%270%27%20x2%3D%271520%27%20y2%3D%27900%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%0A%20%20%3Cline%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271600%27%20y2%3D%270%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%2780%27%20x2%3D%271600%27%20y2%3D%2780%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27160%27%20x2%3D%271600%27%20y2%3D%27160%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27240%27%20x2%3D%271600%27%20y2%3D%27240%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27320%27%20x2%3D%271600%27%20y2%3D%27320%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27400%27%20x2%3D%271600%27%20y2%3D%27400%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27480%27%20x2%3D%271600%27%20y2%3D%27480%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27560%27%20x2%3D%271600%27%20y2%3D%27560%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27640%27%20x2%3D%271600%27%20y2%3D%27640%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27720%27%20x2%3D%271600%27%20y2%3D%27720%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27800%27%20x2%3D%271600%27%20y2%3D%27800%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27880%27%20x2%3D%271600%27%20y2%3D%27880%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%0A%20%20%3C%21--%20glow%20orb%20--%3E%0A%20%20%3Cellipse%20cx%3D%271040.0%27%20cy%3D%27270.0%27%20rx%3D%27640.0%27%20ry%3D%27315.0%27%20fill%3D%27url%28%23glow%29%27%2F%3E%0A%20%20%3C%21--%20buildings%20--%3E%0A%20%20%3Crect%20x%3D%2780%27%20y%3D%27315.0%27%20width%3D%2790%27%20height%3D%27585.0%27%20fill%3D%27%231e3278%27%20opacity%3D%270.9%27%2F%3E%0A%20%20%3Crect%20x%3D%27200%27%20y%3D%27180.0%27%20width%3D%2770%27%20height%3D%27720.0%27%20fill%3D%27%23243d8a%27%2F%3E%0A%20%20%3Crect%20x%3D%27300%27%20y%3D%2790.0%27%20width%3D%27110%27%20height%3D%27810.0%27%20fill%3D%27%231a2d6b%27%2F%3E%0A%20%20%3Crect%20x%3D%27440%27%20y%3D%27225.0%27%20width%3D%2780%27%20height%3D%27675.0%27%20fill%3D%27%232a4099%27%2F%3E%0A%20%20%3Crect%20x%3D%27560%27%20y%3D%2745.0%27%20width%3D%27130%27%20height%3D%27855.0%27%20fill%3D%27%231e3584%27%2F%3E%0A%20%20%3Crect%20x%3D%27720%27%20y%3D%27270.0%27%20width%3D%2790%27%20height%3D%27630.0%27%20fill%3D%27%23243d8a%27%2F%3E%0A%20%20%3Crect%20x%3D%27840%27%20y%3D%27135.0%27%20width%3D%27100%27%20height%3D%27765.0%27%20fill%3D%27%231a2d6b%27%2F%3E%0A%20%20%3C%21--%20window%20grids%20--%3E%0A%20%20%3Crect%20x%3D%27310%27%20y%3D%27135%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27155%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27175%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27195%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27215%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27235%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27255%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27275%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27295%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27315%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27335%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27355%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27375%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27395%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27415%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27435%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27455%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27475%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27495%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27515%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27535%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27555%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27575%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27595%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27615%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27635%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27655%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27675%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27695%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27715%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27735%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27755%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27775%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%27310%27%20y%3D%27795%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.4%27%2F%3E%0A%20%20%3Crect%20x%3D%27330%27%20y%3D%27135%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27155%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27175%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27195%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27215%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27235%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27255%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27275%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27295%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27315%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27335%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27355%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27375%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27395%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27415%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27435%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27455%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27475%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27495%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27515%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27535%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27555%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27575%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27595%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27615%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27635%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27655%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27675%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27695%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27715%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27735%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27755%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27775%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%3Crect%20x%3D%27330%27%20y%3D%27795%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.25%27%2F%3E%0A%20%20%3Crect%20x%3D%27565%27%20y%3D%2790%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27112%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27134%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27156%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27178%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27200%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27222%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27244%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27266%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27288%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27310%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27332%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27354%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27376%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27398%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27420%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27442%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27464%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27486%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27508%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27530%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27552%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27574%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27596%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27618%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27640%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27662%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27684%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27706%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27728%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27750%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27772%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27565%27%20y%3D%27794%27%20width%3D%2710%27%20height%3D%277%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%0A%20%20%3C%21--%20horizon%20glow%20--%3E%0A%20%20%3Crect%20x%3D%270%27%20y%3D%27765.0%27%20width%3D%271600%27%20height%3D%27135.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.07%27%2F%3E%0A%3C%2Fsvg%3E');"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-floater">AI</div>
+    <div class="hero-line"></div>
+    <div class="hero-content">
+      <div class="eyebrow fade-in">AI-Native Real Estate Intelligence</div>
+      <h1 class="fade-in-2">Visualize, sell, operate, and <em>optimize</em> real estate with one AI-driven platform.</h1>
+      <p class="hero-sub fade-in-3">Mixie Realty helps builders, developers, owners, and operators present every option clearly, accelerate decisions, automate workflows, and run smarter buildings after handover.</p>
+      <div class="cta-row fade-in-4">
+        <a class="btn-primary" href="javascript:void(0)" onclick="showPage('contact')">Book a Demo</a>
+        <a class="btn-outline" href="javascript:void(0)" onclick="showPage('platform')">Explore the Platform</a>
+      </div>
+      <p class="hero-support fade-in-4">From configurable pre-sales and immersive walkthroughs to digital twins, unified building operations, and floor-by-floor AI energy management.</p>
+    </div>
+  </div>
+
+  <!-- AI Foundation — split layout -->
+  <div class="split">
+    <div class="split-text">
+      <div class="sect-label">AI Foundation</div>
+      <h2>AI is the intelligence layer behind <em>every stage</em> of the asset lifecycle.</h2>
+      <p class="body-copy">Mixie Realty is foundationally AI-driven. AI helps buyers and tenants understand options faster, helps developers and brokers prioritize action, helps operators detect issues earlier, and helps owners optimize building performance over time.</p>
+      <div class="pillars" style="margin-top:2rem;">
+        <div class="pillar">
+          <div class="pillar-num">01</div>
+          <h4>Recommend</h4>
+          <p>Suggest the most relevant building types, unit mixes, layouts, finish packages, and upgrades based on user behavior and engagement patterns.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02</div>
+          <h4>Predict</h4>
+          <p>Identify buyer intent, upgrade propensity, maintenance risk, occupancy trends, and energy inefficiencies before they become lost revenue or higher cost.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03</div>
+          <h4>Automate</h4>
+          <p>Reduce workflow friction across lead handling, follow-up, documentation, monitoring, alerts, and routine operational decisions.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">04</div>
+          <h4>Optimize</h4>
+          <p>Continuously tune energy, comfort, lighting, environmental settings, and service delivery based on actual building use.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">05</div>
+          <h4>Forecast</h4>
+          <p>Support better building-level and portfolio-level decisions with operational insights, scenario modeling, and asset performance intelligence.</p>
+        </div>
+      </div>
+    </div>
+    <div class="split-img">
+      <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27900%27%20height%3D%27600%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%231a2d6b%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%230d1a3a%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%27900%27%20height%3D%27600%27%20fill%3D%27url%28%23bg%29%27%2F%3E%0A%20%20%3C%21--%20floor%20reflection%20--%3E%0A%20%20%3Crect%20x%3D%270%27%20y%3D%27420.0%27%20width%3D%27900%27%20height%3D%27180.0%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.4%27%2F%3E%0A%20%20%3C%21--%20window%20wall%20--%3E%0A%20%20%3Crect%20x%3D%2760%27%20y%3D%270%27%20width%3D%273%27%20height%3D%27600%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.12%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%270%27%20width%3D%273%27%20height%3D%27600%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.12%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%270%27%20width%3D%273%27%20height%3D%27600%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.12%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%270%27%20width%3D%273%27%20height%3D%27600%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.12%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%270%27%20width%3D%273%27%20height%3D%27600%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.12%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%270%27%20width%3D%273%27%20height%3D%27600%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.12%27%2F%3E%3Crect%20x%3D%27540%27%20y%3D%270%27%20width%3D%273%27%20height%3D%27600%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.12%27%2F%3E%3Crect%20x%3D%27620%27%20y%3D%270%27%20width%3D%273%27%20height%3D%27600%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.12%27%2F%3E%3Crect%20x%3D%27700%27%20y%3D%270%27%20width%3D%273%27%20height%3D%27600%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.12%27%2F%3E%3Crect%20x%3D%27780%27%20y%3D%270%27%20width%3D%273%27%20height%3D%27600%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.12%27%2F%3E%3Crect%20x%3D%27860%27%20y%3D%270%27%20width%3D%273%27%20height%3D%27600%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.12%27%2F%3E%0A%20%20%3Crect%20x%3D%270%27%20y%3D%2780%27%20width%3D%27900%27%20height%3D%272%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.1%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27170%27%20width%3D%27900%27%20height%3D%272%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.1%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27260%27%20width%3D%27900%27%20height%3D%272%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.1%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27350%27%20width%3D%27900%27%20height%3D%272%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.1%27%2F%3E%0A%20%20%3C%21--%20desk%20silhouette%20--%3E%0A%20%20%3Crect%20x%3D%27180.0%27%20y%3D%27360.0%27%20width%3D%27540.0%27%20height%3D%2730.0%27%20fill%3D%27%232a4099%27%20opacity%3D%270.8%27%2F%3E%0A%20%20%3Crect%20x%3D%27315.0%27%20y%3D%27240.0%27%20width%3D%27270.0%27%20height%3D%27120.0%27%20fill%3D%27%231e3278%27%20opacity%3D%270.6%27%2F%3E%0A%20%20%3C%21--%20screen%20glow%20--%3E%0A%20%20%3Crect%20x%3D%27333.0%27%20y%3D%27252.0%27%20width%3D%27234.0%27%20height%3D%2796.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.15%27%20rx%3D%272%27%2F%3E%0A%20%20%3Cline%20x1%3D%27450.0%27%20y1%3D%27252.0%27%20x2%3D%27450.0%27%20y2%3D%27348.0%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.3%27%20stroke-width%3D%271%27%2F%3E%0A%20%20%3C%21--%20ambient%20glow%20--%3E%0A%20%20%3Cellipse%20cx%3D%27450.0%27%20cy%3D%27180.0%27%20rx%3D%27360.0%27%20ry%3D%27150.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.06%27%2F%3E%0A%3C%2Fsvg%3E" alt="Modern office building with AI overlay">
+      <div class="img-overlay"></div>
+      <div class="img-caption">AI-driven asset intelligence</div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- Platform overview -->
+  <div class="sect">
+    <div class="sect-label">Platform</div>
+    <h2>One platform. <em>Five</em> operating layers.</h2>
+    <p class="body-copy" style="max-width:580px;">Mixie Realty brings together visualization, sales intelligence, digital twins, building operations, and AI-driven optimization in one unified environment.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h3>Visualization & Configuration</h3>
+        <p class="body-copy">Show every building type, unit mix, floor plan, finish package, and upgrade path in a clear, immersive experience that helps buyers make decisions faster.</p>
+        <div class="ai-tag">AI in Action</div>
+        <p class="ai-copy">AI recommends best-fit layouts, compares options intelligently, and highlights the configurations most likely to convert or increase value.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <h3>Sales & Transaction Intelligence</h3>
+        <p class="body-copy">Guide prospects from discovery to decision with immersive listings, smarter workflows, clearer communication, and more structured transaction movement.</p>
+        <div class="ai-tag">AI in Action</div>
+        <p class="ai-copy">AI scores buyer intent, prioritizes leads, summarizes activity, surfaces next-best actions, and reduces friction across the transaction process.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <h3>Digital Twins & Unified Building Operations</h3>
+        <p class="body-copy">Connect physical assets to a live digital environment that brings together building systems, sensors, operational visibility, and service workflows.</p>
+        <div class="ai-tag">AI in Action</div>
+        <p class="ai-copy">AI identifies anomalies, prioritizes maintenance, detects patterns across systems, and supports earlier intervention before issues escalate.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">04</div>
+        <h3>AI Floor-by-Floor Energy Management</h3>
+        <p class="body-copy">Manage energy dynamically by floor, zone, and common space using occupancy signals, usage trends, and building telemetry.</p>
+        <div class="ai-tag">AI in Action</div>
+        <p class="ai-copy">AI learns how the building is actually used, tunes energy signatures in real time, and helps lower operating cost without sacrificing occupant comfort.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">05</div>
+        <h3>Asset Intelligence & Portfolio Analytics</h3>
+        <p class="body-copy">Turn building data into strategic insight with performance dashboards, cross-asset visibility, scenario analysis, and long-term optimization support.</p>
+        <div class="ai-tag">AI in Action</div>
+        <p class="ai-copy">AI forecasts trends, identifies underperformance, supports retrofit planning, and helps owners focus capital where it will have the greatest impact.</p>
+      </div>
+    </div>
+    <button class="in-action-link" onclick="showPage('platform')">Explore the full platform</button>
+  </div>
+
+  <!-- Cinematic band: City at dusk -->
+  <div class="img-band">
+    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%271600%27%20height%3D%27600%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230d1a3a%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%231a2d6b%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%230a1428%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%271600%27%20height%3D%27600%27%20fill%3D%27url%28%23bg%29%27%2F%3E%0A%20%20%3Cline%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%2760%27%20y1%3D%270%27%20x2%3D%2760%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27120%27%20y1%3D%270%27%20x2%3D%27120%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27180%27%20y1%3D%270%27%20x2%3D%27180%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27240%27%20y1%3D%270%27%20x2%3D%27240%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27300%27%20y1%3D%270%27%20x2%3D%27300%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27360%27%20y1%3D%270%27%20x2%3D%27360%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27420%27%20y1%3D%270%27%20x2%3D%27420%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27480%27%20y1%3D%270%27%20x2%3D%27480%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27540%27%20y1%3D%270%27%20x2%3D%27540%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27600%27%20y1%3D%270%27%20x2%3D%27600%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27660%27%20y1%3D%270%27%20x2%3D%27660%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27720%27%20y1%3D%270%27%20x2%3D%27720%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27780%27%20y1%3D%270%27%20x2%3D%27780%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27840%27%20y1%3D%270%27%20x2%3D%27840%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27900%27%20y1%3D%270%27%20x2%3D%27900%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27960%27%20y1%3D%270%27%20x2%3D%27960%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271020%27%20y1%3D%270%27%20x2%3D%271020%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271080%27%20y1%3D%270%27%20x2%3D%271080%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271140%27%20y1%3D%270%27%20x2%3D%271140%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271200%27%20y1%3D%270%27%20x2%3D%271200%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271260%27%20y1%3D%270%27%20x2%3D%271260%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271320%27%20y1%3D%270%27%20x2%3D%271320%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271380%27%20y1%3D%270%27%20x2%3D%271380%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271440%27%20y1%3D%270%27%20x2%3D%271440%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271500%27%20y1%3D%270%27%20x2%3D%271500%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271560%27%20y1%3D%270%27%20x2%3D%271560%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%0A%20%20%3C%21--%20towers%20--%3E%0A%20%20%3Crect%20x%3D%270%27%20y%3D%27180.0%27%20width%3D%27120%27%20height%3D%27600%27%20fill%3D%27%231e3480%27%2F%3E%0A%20%20%3Crect%20x%3D%27150%27%20y%3D%2760.0%27%20width%3D%2790%27%20height%3D%27600%27%20fill%3D%27%23243d8a%27%2F%3E%0A%20%20%3Crect%20x%3D%27270%27%20y%3D%27120.0%27%20width%3D%27140%27%20height%3D%27600%27%20fill%3D%27%231a2d6b%27%2F%3E%0A%20%20%3Crect%20x%3D%27440%27%20y%3D%270.0%27%20width%3D%27110%27%20height%3D%27600%27%20fill%3D%27%232a4099%27%2F%3E%0A%20%20%3Crect%20x%3D%27580%27%20y%3D%2790.0%27%20width%3D%27150%27%20height%3D%27600%27%20fill%3D%27%231e3584%27%2F%3E%0A%20%20%3Crect%20x%3D%27760%27%20y%3D%2748.0%27%20width%3D%27120%27%20height%3D%27600%27%20fill%3D%27%23243d8a%27%2F%3E%0A%20%20%3Crect%20x%3D%27910%27%20y%3D%27120.0%27%20width%3D%27100%27%20height%3D%27600%27%20fill%3D%27%231a2d6b%27%2F%3E%0A%20%20%3Crect%20x%3D%271040%27%20y%3D%2730.0%27%20width%3D%27130%27%20height%3D%27600%27%20fill%3D%27%232a4099%27%2F%3E%0A%20%20%3Crect%20x%3D%271200%27%20y%3D%27150.0%27%20width%3D%27110%27%20height%3D%27600%27%20fill%3D%27%231e3584%27%2F%3E%0A%20%20%3Crect%20x%3D%271340%27%20y%3D%2772.0%27%20width%3D%27140%27%20height%3D%27600%27%20fill%3D%27%231a2d6b%27%2F%3E%0A%20%20%3C%21--%20windows%20--%3E%0A%20%20%3Crect%20x%3D%27275%27%20y%3D%27132%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.3%27%2F%3E%3Crect%20x%3D%27295%27%20y%3D%27132%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27275%27%20y%3D%27160%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.3%27%2F%3E%3Crect%20x%3D%27295%27%20y%3D%27160%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27275%27%20y%3D%27188%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.3%27%2F%3E%3Crect%20x%3D%27295%27%20y%3D%27188%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27275%27%20y%3D%27216%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.3%27%2F%3E%3Crect%20x%3D%27295%27%20y%3D%27216%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27275%27%20y%3D%27244%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.3%27%2F%3E%3Crect%20x%3D%27295%27%20y%3D%27244%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27275%27%20y%3D%27272%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.3%27%2F%3E%3Crect%20x%3D%27295%27%20y%3D%27272%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27275%27%20y%3D%27300%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.3%27%2F%3E%3Crect%20x%3D%27295%27%20y%3D%27300%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27275%27%20y%3D%27328%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.3%27%2F%3E%3Crect%20x%3D%27295%27%20y%3D%27328%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27275%27%20y%3D%27356%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.3%27%2F%3E%3Crect%20x%3D%27295%27%20y%3D%27356%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27275%27%20y%3D%27384%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.3%27%2F%3E%3Crect%20x%3D%27295%27%20y%3D%27384%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27275%27%20y%3D%27412%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.3%27%2F%3E%3Crect%20x%3D%27295%27%20y%3D%27412%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27275%27%20y%3D%27440%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.3%27%2F%3E%3Crect%20x%3D%27295%27%20y%3D%27440%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27275%27%20y%3D%27468%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.3%27%2F%3E%3Crect%20x%3D%27295%27%20y%3D%27468%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27275%27%20y%3D%27496%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.3%27%2F%3E%3Crect%20x%3D%27295%27%20y%3D%27496%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27275%27%20y%3D%27524%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.3%27%2F%3E%3Crect%20x%3D%27295%27%20y%3D%27524%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27275%27%20y%3D%27552%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.3%27%2F%3E%3Crect%20x%3D%27295%27%20y%3D%27552%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27275%27%20y%3D%27580%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.3%27%2F%3E%3Crect%20x%3D%27295%27%20y%3D%27580%27%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.2%27%2F%3E%0A%20%20%3Crect%20x%3D%27445%27%20y%3D%2730%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%2730%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%2758%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%2758%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%2786%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%2786%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%27114%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%27114%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%27142%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%27142%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%27170%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%27170%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%27198%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%27198%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%27226%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%27226%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%27254%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%27254%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%27282%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%27282%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%27310%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%27310%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%27338%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%27338%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%27366%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%27366%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%27394%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%27394%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%27422%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%27422%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%27450%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%27450%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%27478%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%27478%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%27506%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%27506%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%27534%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%27534%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%27562%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%27562%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%27445%27%20y%3D%27590%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.35%27%2F%3E%3Crect%20x%3D%27468%27%20y%3D%27590%27%20width%3D%2714%27%20height%3D%279%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%0A%20%20%3C%21--%20horizon%20--%3E%0A%20%20%3Crect%20x%3D%270%27%20y%3D%27528.0%27%20width%3D%271600%27%20height%3D%2772.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.06%27%2F%3E%0A%20%20%3Cellipse%20cx%3D%27800.0%27%20cy%3D%27528.0%27%20rx%3D%27720.0%27%20ry%3D%2730%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.08%27%2F%3E%0A%3C%2Fsvg%3E" alt="Luxury mixed-use development at dusk">
+    <div class="band-overlay"></div>
+    <div class="band-text">
+      <div class="eyebrow">One Platform</div>
+      <h2>From pre-sales to <em>post-handover</em> — the full lifecycle in one place.</h2>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- Who it's built for -->
+  <div class="sect">
+    <div class="sect-label">Who We Serve</div>
+    <h2>Built for the people who shape, sell, operate, and <em>grow</em> real estate.</h2>
+    <p class="body-copy" style="max-width:580px;">Mixie Realty is designed for the stakeholders who need better visibility, faster decisions, and stronger performance across the real estate lifecycle.</p>
+    <div class="audience-grid" style="margin-top:2.5rem;">
+      <div class="img-card" onclick="showPage('builders')">
+        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27700%27%20height%3D%27500%27%3E%0A%20%20%3Crect%20width%3D%27700%27%20height%3D%27500%27%20fill%3D%27%231a2d6b%27%2F%3E%0A%20%20%3C%21--%20crane%20arm%20--%3E%0A%20%20%3Cline%20x1%3D%27350.0%27%20y1%3D%270%27%20x2%3D%27350.0%27%20y2%3D%27350.0%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%276%27%20opacity%3D%270.5%27%2F%3E%0A%20%20%3Cline%20x1%3D%27350.0%27%20y1%3D%2725.0%27%20x2%3D%27560.0%27%20y2%3D%2725.0%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%274%27%20opacity%3D%270.5%27%2F%3E%0A%20%20%3Cline%20x1%3D%27560.0%27%20y1%3D%2725.0%27%20x2%3D%27560.0%27%20y2%3D%27200.0%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%272%27%20opacity%3D%270.4%27%20stroke-dasharray%3D%276%204%27%2F%3E%0A%20%20%3C%21--%20building%20under%20construction%20--%3E%0A%20%20%3Crect%20x%3D%2770.0%27%20y%3D%27200.0%27%20width%3D%27420.0%27%20height%3D%27300.0%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.7%27%2F%3E%0A%20%20%3Crect%20x%3D%2784.0%27%20y%3D%27200%27%20width%3D%27392.00000000000006%27%20height%3D%272%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%2784.0%27%20y%3D%27260%27%20width%3D%27392.00000000000006%27%20height%3D%272%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%2784.0%27%20y%3D%27320%27%20width%3D%27392.00000000000006%27%20height%3D%272%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%2784.0%27%20y%3D%27380%27%20width%3D%27392.00000000000006%27%20height%3D%272%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Crect%20x%3D%2784.0%27%20y%3D%27440%27%20width%3D%27392.00000000000006%27%20height%3D%272%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%0A%20%20%3C%21--%20scaffolding%20--%3E%0A%20%20%3Cline%20x1%3D%2784%27%20y1%3D%27200.0%27%20x2%3D%2784%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.25%27%2F%3E%3Cline%20x1%3D%27140%27%20y1%3D%27200.0%27%20x2%3D%27140%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.25%27%2F%3E%3Cline%20x1%3D%27196%27%20y1%3D%27200.0%27%20x2%3D%27196%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.25%27%2F%3E%3Cline%20x1%3D%27252%27%20y1%3D%27200.0%27%20x2%3D%27252%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.25%27%2F%3E%3Cline%20x1%3D%27308%27%20y1%3D%27200.0%27%20x2%3D%27308%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.25%27%2F%3E%3Cline%20x1%3D%27364%27%20y1%3D%27200.0%27%20x2%3D%27364%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.25%27%2F%3E%3Cline%20x1%3D%27420%27%20y1%3D%27200.0%27%20x2%3D%27420%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.25%27%2F%3E%0A%20%20%3Cellipse%20cx%3D%27420.0%27%20cy%3D%27100.0%27%20rx%3D%27244.99999999999997%27%20ry%3D%27125.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.05%27%2F%3E%0A%3C%2Fsvg%3E" alt="Construction site with tower cranes">
+        <div class="img-card-overlay"></div>
+        <div class="img-card-body">
+          <div class="aud-icon"></div>
+          <h3>Builders & Developers</h3>
+          <p>Visualize every building type and option path before completion. Shorten decision cycles and increase higher-value selections.</p>
+          <div class="ai-tag" style="margin-top:0.8rem;">AI in Action</div>
+        </div>
+      </div>
+      <div class="img-card" onclick="showPage('residential')">
+        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27700%27%20height%3D%27500%27%3E%0A%20%20%3Crect%20width%3D%27700%27%20height%3D%27500%27%20fill%3D%27%231a2d6b%27%2F%3E%0A%20%20%3C%21--%20grid%20of%20homes%20--%3E%0A%20%20%3Crect%20x%3D%2720%27%20y%3D%2760%27%20width%3D%2790%27%20height%3D%2770%27%20fill%3D%27%23243d8a%27%20rx%3D%272%27%2F%3E%3Cpolygon%20points%3D%2720%2C60%2065%2C30%20110%2C60%27%20fill%3D%27%232a4099%27%2F%3E%3Crect%20x%3D%27150%27%20y%3D%2760%27%20width%3D%2790%27%20height%3D%2770%27%20fill%3D%27%23243d8a%27%20rx%3D%272%27%2F%3E%3Cpolygon%20points%3D%27150%2C60%20195%2C30%20240%2C60%27%20fill%3D%27%232a4099%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%2760%27%20width%3D%2790%27%20height%3D%2770%27%20fill%3D%27%23243d8a%27%20rx%3D%272%27%2F%3E%3Cpolygon%20points%3D%27280%2C60%20325%2C30%20370%2C60%27%20fill%3D%27%232a4099%27%2F%3E%3Crect%20x%3D%27410%27%20y%3D%2760%27%20width%3D%2790%27%20height%3D%2770%27%20fill%3D%27%23243d8a%27%20rx%3D%272%27%2F%3E%3Cpolygon%20points%3D%27410%2C60%20455%2C30%20500%2C60%27%20fill%3D%27%232a4099%27%2F%3E%3Crect%20x%3D%27540%27%20y%3D%2760%27%20width%3D%2790%27%20height%3D%2770%27%20fill%3D%27%23243d8a%27%20rx%3D%272%27%2F%3E%3Cpolygon%20points%3D%27540%2C60%20585%2C30%20630%2C60%27%20fill%3D%27%232a4099%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%27180%27%20width%3D%2790%27%20height%3D%2770%27%20fill%3D%27%23243d8a%27%20rx%3D%272%27%2F%3E%3Cpolygon%20points%3D%2720%2C180%2065%2C150%20110%2C180%27%20fill%3D%27%232a4099%27%2F%3E%3Crect%20x%3D%27150%27%20y%3D%27180%27%20width%3D%2790%27%20height%3D%2770%27%20fill%3D%27%23243d8a%27%20rx%3D%272%27%2F%3E%3Cpolygon%20points%3D%27150%2C180%20195%2C150%20240%2C180%27%20fill%3D%27%232a4099%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27180%27%20width%3D%2790%27%20height%3D%2770%27%20fill%3D%27%23243d8a%27%20rx%3D%272%27%2F%3E%3Cpolygon%20points%3D%27280%2C180%20325%2C150%20370%2C180%27%20fill%3D%27%232a4099%27%2F%3E%3Crect%20x%3D%27410%27%20y%3D%27180%27%20width%3D%2790%27%20height%3D%2770%27%20fill%3D%27%23243d8a%27%20rx%3D%272%27%2F%3E%3Cpolygon%20points%3D%27410%2C180%20455%2C150%20500%2C180%27%20fill%3D%27%232a4099%27%2F%3E%3Crect%20x%3D%27540%27%20y%3D%27180%27%20width%3D%2790%27%20height%3D%2770%27%20fill%3D%27%23243d8a%27%20rx%3D%272%27%2F%3E%3Cpolygon%20points%3D%27540%2C180%20585%2C150%20630%2C180%27%20fill%3D%27%232a4099%27%2F%3E%0A%20%20%3C%21--%20roads%20--%3E%0A%20%20%3Crect%20x%3D%270%27%20y%3D%27250.0%27%20width%3D%27700%27%20height%3D%2712%27%20fill%3D%27%230d1a3a%27%20opacity%3D%270.6%27%2F%3E%0A%20%20%3Crect%20x%3D%27350.0%27%20y%3D%270%27%20width%3D%2712%27%20height%3D%27500%27%20fill%3D%27%230d1a3a%27%20opacity%3D%270.6%27%2F%3E%0A%20%20%3C%21--%20park%20--%3E%0A%20%20%3Cellipse%20cx%3D%27350.0%27%20cy%3D%27250.0%27%20rx%3D%2735%27%20ry%3D%2728%27%20fill%3D%27%231e3a6e%27%20opacity%3D%270.8%27%2F%3E%0A%20%20%3Cellipse%20cx%3D%27350.0%27%20cy%3D%27250.0%27%20rx%3D%2718%27%20ry%3D%2714%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.15%27%2F%3E%0A%20%20%3Cellipse%20cx%3D%27350.0%27%20cy%3D%27250.0%27%20rx%3D%27350.0%27%20ry%3D%27200.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.04%27%2F%3E%0A%3C%2Fsvg%3E" alt="Residential community aerial view">
+        <div class="img-card-overlay"></div>
+        <div class="img-card-body">
+          <div class="aud-icon"></div>
+          <h3>Residential Communities</h3>
+          <p>Extend value after handover with smart operations, connected services, and ongoing building intelligence.</p>
+          <div class="ai-tag" style="margin-top:0.8rem;">AI in Action</div>
+        </div>
+      </div>
+      <div class="img-card" onclick="showPage('commercial')">
+        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27700%27%20height%3D%27500%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27tw%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%270%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%231a2d6b%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2750%25%27%20stop-color%3D%27%232a4099%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%231a2d6b%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%27700%27%20height%3D%27500%27%20fill%3D%27%230d1a3a%27%2F%3E%0A%20%20%3C%21--%20main%20tower%20--%3E%0A%20%20%3Crect%20x%3D%27210.0%27%20y%3D%2725.0%27%20width%3D%27280.0%27%20height%3D%27475.0%27%20fill%3D%27url%28%23tw%29%27%2F%3E%0A%20%20%3C%21--%20glass%20panels%20--%3E%0A%20%20%3Crect%20x%3D%27217.0%27%20y%3D%2730.0%27%20width%3D%27266.0%27%20height%3D%2727.5%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.06%27%2F%3E%3Crect%20x%3D%27217.0%27%20y%3D%2762.5%27%20width%3D%27266.0%27%20height%3D%2727.5%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.1%27%2F%3E%3Crect%20x%3D%27217.0%27%20y%3D%2795.0%27%20width%3D%27266.0%27%20height%3D%2727.5%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.14%27%2F%3E%3Crect%20x%3D%27217.0%27%20y%3D%27127.5%27%20width%3D%27266.0%27%20height%3D%2727.5%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.06%27%2F%3E%3Crect%20x%3D%27217.0%27%20y%3D%27160.0%27%20width%3D%27266.0%27%20height%3D%2727.5%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.1%27%2F%3E%3Crect%20x%3D%27217.0%27%20y%3D%27192.5%27%20width%3D%27266.0%27%20height%3D%2727.5%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.14%27%2F%3E%3Crect%20x%3D%27217.0%27%20y%3D%27225.0%27%20width%3D%27266.0%27%20height%3D%2727.5%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.06%27%2F%3E%3Crect%20x%3D%27217.0%27%20y%3D%27257.5%27%20width%3D%27266.0%27%20height%3D%2727.5%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.1%27%2F%3E%3Crect%20x%3D%27217.0%27%20y%3D%27290.0%27%20width%3D%27266.0%27%20height%3D%2727.5%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.14%27%2F%3E%3Crect%20x%3D%27217.0%27%20y%3D%27322.5%27%20width%3D%27266.0%27%20height%3D%2727.5%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.06%27%2F%3E%3Crect%20x%3D%27217.0%27%20y%3D%27355.0%27%20width%3D%27266.0%27%20height%3D%2727.5%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.1%27%2F%3E%3Crect%20x%3D%27217.0%27%20y%3D%27387.5%27%20width%3D%27266.0%27%20height%3D%2727.5%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.14%27%2F%3E%3Crect%20x%3D%27217.0%27%20y%3D%27420.0%27%20width%3D%27266.0%27%20height%3D%2727.5%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.06%27%2F%3E%3Crect%20x%3D%27217.0%27%20y%3D%27452.5%27%20width%3D%27266.0%27%20height%3D%2727.5%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.1%27%2F%3E%0A%20%20%3Cline%20x1%3D%27210.0%27%20y1%3D%2725.0%27%20x2%3D%27210.0%27%20y2%3D%27500%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%271%27%20opacity%3D%270.2%27%2F%3E%3Cline%20x1%3D%27280.0%27%20y1%3D%2725.0%27%20x2%3D%27280.0%27%20y2%3D%27500%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%271%27%20opacity%3D%270.2%27%2F%3E%3Cline%20x1%3D%27350.0%27%20y1%3D%2725.0%27%20x2%3D%27350.0%27%20y2%3D%27500%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%271%27%20opacity%3D%270.2%27%2F%3E%3Cline%20x1%3D%27420.0%27%20y1%3D%2725.0%27%20x2%3D%27420.0%27%20y2%3D%27500%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%271%27%20opacity%3D%270.2%27%2F%3E%3Cline%20x1%3D%27490.0%27%20y1%3D%2725.0%27%20x2%3D%27490.0%27%20y2%3D%27500%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%271%27%20opacity%3D%270.2%27%2F%3E%0A%20%20%3C%21--%20flanking%20buildings%20--%3E%0A%20%20%3Crect%20x%3D%2735.0%27%20y%3D%27175.0%27%20width%3D%27154.0%27%20height%3D%27325.0%27%20fill%3D%27%231e3278%27%20opacity%3D%270.7%27%2F%3E%0A%20%20%3Crect%20x%3D%27511.0%27%20y%3D%27125.0%27%20width%3D%27154.0%27%20height%3D%27375.0%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.7%27%2F%3E%0A%20%20%3C%21--%20sky%20glow%20--%3E%0A%20%20%3Cellipse%20cx%3D%27350.0%27%20cy%3D%2750.0%27%20rx%3D%27210.0%27%20ry%3D%27100.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.08%27%2F%3E%0A%3C%2Fsvg%3E" alt="Commercial glass tower">
+        <div class="img-card-overlay"></div>
+        <div class="img-card-body">
+          <div class="aud-icon"></div>
+          <h3>Commercial Owners & Operators</h3>
+          <p>Run commercial assets with floor-level intelligence, unified visibility, and performance-driven control.</p>
+          <div class="ai-tag" style="margin-top:0.8rem;">AI in Action</div>
+        </div>
+      </div>
+      <div class="img-card">
+        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27700%27%20height%3D%27500%27%3E%0A%20%20%3Crect%20width%3D%27700%27%20height%3D%27500%27%20fill%3D%27%231a2d6b%27%2F%3E%0A%20%20%3C%21--%20dashboard%20frame%20--%3E%0A%20%20%3Crect%20x%3D%2770.0%27%20y%3D%2760.0%27%20width%3D%27560.0%27%20height%3D%27375.0%27%20fill%3D%27%231e3278%27%20rx%3D%274%27%20opacity%3D%270.9%27%2F%3E%0A%20%20%3C%21--%20top%20bar%20--%3E%0A%20%20%3Crect%20x%3D%2770.0%27%20y%3D%2760.0%27%20width%3D%27560.0%27%20height%3D%2740.0%27%20fill%3D%27%232a4099%27%20rx%3D%274%27%20opacity%3D%270.8%27%2F%3E%0A%20%20%3C%21--%20charts%20--%3E%0A%20%20%3Crect%20x%3D%27105.0%27%20y%3D%27275.0%27%20width%3D%2731.5%27%20height%3D%27125.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.5%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%27150.5%27%20y%3D%27250.0%27%20width%3D%2731.5%27%20height%3D%27150.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.56%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%27196.0%27%20y%3D%27225.0%27%20width%3D%2731.5%27%20height%3D%27175.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.62%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%27241.5%27%20y%3D%27200.0%27%20width%3D%2731.5%27%20height%3D%27200.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6799999999999999%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%27287.0%27%20y%3D%27175.0%27%20width%3D%2731.5%27%20height%3D%27225.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.74%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%27332.5%27%20y%3D%27150.0%27%20width%3D%2731.5%27%20height%3D%27250.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.8%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%27378.0%27%20y%3D%27125.0%27%20width%3D%2731.5%27%20height%3D%27275.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.86%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%27423.5%27%20y%3D%27100.0%27%20width%3D%2731.5%27%20height%3D%27300.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.9199999999999999%27%20rx%3D%272%27%2F%3E%0A%20%20%3C%21--%20line%20graph%20--%3E%0A%20%20%3Cpolyline%20points%3D%27105.0%2C250.0%20175.0%2C190.0%20244.99999999999997%2C210.0%20315.0%2C150.0%20385.00000000000006%2C175.0%20455.0%2C125.0%20525.0%2C140.0%20595.0%2C110.0%27%20%0A%20%20%20%20fill%3D%27none%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%272.5%27%20opacity%3D%270.7%27%2F%3E%0A%20%20%3C%21--%20stat%20boxes%20--%3E%0A%20%20%3Crect%20x%3D%27105.0%27%20y%3D%27110.0%27%20width%3D%27126.0%27%20height%3D%2750.0%27%20fill%3D%27%23243d8a%27%20rx%3D%272%27%2F%3E%0A%20%20%3Crect%20x%3D%27266.0%27%20y%3D%27110.0%27%20width%3D%27126.0%27%20height%3D%2750.0%27%20fill%3D%27%23243d8a%27%20rx%3D%272%27%2F%3E%0A%20%20%3Crect%20x%3D%27427.0%27%20y%3D%27110.0%27%20width%3D%27126.0%27%20height%3D%2750.0%27%20fill%3D%27%234db3d4%27%20rx%3D%272%27%20opacity%3D%270.3%27%2F%3E%0A%3C%2Fsvg%3E" alt="Property manager using dashboard">
+        <div class="img-card-overlay"></div>
+        <div class="img-card-body">
+          <div class="aud-icon"></div>
+          <h3>Property Managers</h3>
+          <p>Monitor more, react faster, and reduce friction with digital twins, live visibility, and coordinated workflows.</p>
+          <div class="ai-tag" style="margin-top:0.8rem;">AI in Action</div>
+        </div>
+      </div>
+      <div class="img-card">
+        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27700%27%20height%3D%27500%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27rm%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%231e3278%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%230d1a3a%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%27700%27%20height%3D%27500%27%20fill%3D%27url%28%23rm%29%27%2F%3E%0A%20%20%3C%21--%20floor%20--%3E%0A%20%20%3Crect%20x%3D%270%27%20y%3D%27360.0%27%20width%3D%27700%27%20height%3D%27140.0%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.5%27%2F%3E%0A%20%20%3Cline%20x1%3D%27-60%27%20y1%3D%27360.0%27%20x2%3D%270%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27360.0%27%20x2%3D%2760%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%2760%27%20y1%3D%27360.0%27%20x2%3D%27120%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27120%27%20y1%3D%27360.0%27%20x2%3D%27180%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27180%27%20y1%3D%27360.0%27%20x2%3D%27240%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27240%27%20y1%3D%27360.0%27%20x2%3D%27300%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27300%27%20y1%3D%27360.0%27%20x2%3D%27360%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27360%27%20y1%3D%27360.0%27%20x2%3D%27420%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27420%27%20y1%3D%27360.0%27%20x2%3D%27480%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27480%27%20y1%3D%27360.0%27%20x2%3D%27540%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27540%27%20y1%3D%27360.0%27%20x2%3D%27600%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27600%27%20y1%3D%27360.0%27%20x2%3D%27660%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27660%27%20y1%3D%27360.0%27%20x2%3D%27720%27%20y2%3D%27500%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%0A%20%20%3C%21--%20window%20--%3E%0A%20%20%3Crect%20x%3D%27210.0%27%20y%3D%2725.0%27%20width%3D%27280.0%27%20height%3D%27300.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.06%27%20rx%3D%272%27%2F%3E%0A%20%20%3Cline%20x1%3D%27350.0%27%20y1%3D%2725.0%27%20x2%3D%27350.0%27%20y2%3D%27325.0%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%271%27%20opacity%3D%270.2%27%2F%3E%0A%20%20%3Cline%20x1%3D%27210.0%27%20y1%3D%27175.0%27%20x2%3D%27489.99999999999994%27%20y2%3D%27175.0%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%271%27%20opacity%3D%270.2%27%2F%3E%0A%20%20%3C%21--%20furniture%20silhouettes%20--%3E%0A%20%20%3Crect%20x%3D%2770.0%27%20y%3D%27300.0%27%20width%3D%27244.99999999999997%27%20height%3D%2760.0%27%20fill%3D%27%232a4099%27%20rx%3D%273%27%20opacity%3D%270.8%27%2F%3E%0A%20%20%3Crect%20x%3D%27406.0%27%20y%3D%27300.0%27%20width%3D%27175.0%27%20height%3D%2760.0%27%20fill%3D%27%231e3480%27%20rx%3D%273%27%20opacity%3D%270.7%27%2F%3E%0A%20%20%3Cellipse%20cx%3D%27350.0%27%20cy%3D%27175.0%27%20rx%3D%27244.99999999999997%27%20ry%3D%27150.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.04%27%2F%3E%0A%3C%2Fsvg%3E" alt="Luxury interior property tour">
+        <div class="img-card-overlay"></div>
+        <div class="img-card-body">
+          <div class="aud-icon"></div>
+          <h3>Agents & Brokers</h3>
+          <p>Deliver compelling presentations, keep prospects moving, and create confident decisions from first interaction to close.</p>
+          <div class="ai-tag" style="margin-top:0.8rem;">AI in Action</div>
+        </div>
+      </div>
+      <div class="img-card">
+        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27700%27%20height%3D%27500%27%3E%0A%20%20%3Crect%20width%3D%27700%27%20height%3D%27500%27%20fill%3D%27%230d1a3a%27%2F%3E%0A%20%20%3C%21--%20concentric%20circles%20--%3E%0A%20%20%3Ccircle%20cx%3D%27350.0%27%20cy%3D%27250.0%27%20r%3D%27200%27%20fill%3D%27none%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.12%27%2F%3E%3Ccircle%20cx%3D%27350.0%27%20cy%3D%27250.0%27%20r%3D%27170%27%20fill%3D%27none%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.105%27%2F%3E%3Ccircle%20cx%3D%27350.0%27%20cy%3D%27250.0%27%20r%3D%27140%27%20fill%3D%27none%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.09%27%2F%3E%3Ccircle%20cx%3D%27350.0%27%20cy%3D%27250.0%27%20r%3D%27110%27%20fill%3D%27none%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.075%27%2F%3E%3Ccircle%20cx%3D%27350.0%27%20cy%3D%27250.0%27%20r%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.06%27%2F%3E%3Ccircle%20cx%3D%27350.0%27%20cy%3D%27250.0%27%20r%3D%2750%27%20fill%3D%27none%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.045%27%2F%3E%0A%20%20%3C%21--%20data%20lines%20--%3E%0A%20%20%3Cpolyline%20points%3D%270%2C350.0%20105.0%2C275.0%20210.0%2C300.0%20315.0%2C200.0%20420.0%2C225.0%20525.0%2C150.0%20700%2C175.0%27%0A%20%20%20%20fill%3D%27none%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%272%27%20opacity%3D%270.6%27%2F%3E%0A%20%20%3Cpolyline%20points%3D%270%2C425.0%20105.0%2C375.0%20210.0%2C390.0%20315.0%2C325.0%20420.0%2C340.0%20525.0%2C290.0%20700%2C275.0%27%0A%20%20%20%20fill%3D%27none%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271.5%27%20opacity%3D%270.4%27%2F%3E%0A%20%20%3C%21--%20data%20points%20--%3E%0A%20%20%3Ccircle%20cx%3D%27105%27%20cy%3D%27275%27%20r%3D%275%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.7%27%2F%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27300%27%20r%3D%275%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.7%27%2F%3E%3Ccircle%20cx%3D%27315%27%20cy%3D%27200%27%20r%3D%275%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.7%27%2F%3E%3Ccircle%20cx%3D%27420%27%20cy%3D%27225%27%20r%3D%275%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.7%27%2F%3E%3Ccircle%20cx%3D%27525%27%20cy%3D%27150%27%20r%3D%275%27%20fill%3D%27%237dd4ea%27%20opacity%3D%270.7%27%2F%3E%0A%20%20%3C%21--%20node%20grid%20--%3E%0A%20%20%3Ccircle%20cx%3D%27140%27%20cy%3D%27100%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Ccircle%20cx%3D%27280%27%20cy%3D%27100%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Ccircle%20cx%3D%27420%27%20cy%3D%27100%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Ccircle%20cx%3D%27560%27%20cy%3D%27100%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Ccircle%20cx%3D%27140%27%20cy%3D%27175%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Ccircle%20cx%3D%27280%27%20cy%3D%27175%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Ccircle%20cx%3D%27420%27%20cy%3D%27175%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Ccircle%20cx%3D%27560%27%20cy%3D%27175%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Ccircle%20cx%3D%27140%27%20cy%3D%27250%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Ccircle%20cx%3D%27280%27%20cy%3D%27250%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Ccircle%20cx%3D%27420%27%20cy%3D%27250%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Ccircle%20cx%3D%27560%27%20cy%3D%27250%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Ccircle%20cx%3D%27140%27%20cy%3D%27325%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Ccircle%20cx%3D%27280%27%20cy%3D%27325%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Ccircle%20cx%3D%27420%27%20cy%3D%27325%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%3Ccircle%20cx%3D%27560%27%20cy%3D%27325%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.2%27%2F%3E%0A%3C%2Fsvg%3E" alt="Investment portfolio analytics">
+        <div class="img-card-overlay"></div>
+        <div class="img-card-body">
+          <div class="aud-icon"></div>
+          <h3>Investors</h3>
+          <p>Gain deeper visibility into asset behavior, operating performance, and long-term value creation through structured intelligence.</p>
+          <div class="ai-tag" style="margin-top:0.8rem;">AI in Action</div>
+        </div>
+      </div>
+    </div>
+    <button class="in-action-link" onclick="showPage('who')">See all audiences</button>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- Business outcomes -->
+  <div class="sect">
+    <div class="sect-label">Business Outcomes</div>
+    <h2>Designed to create value before, during, and <em>after</em> completion.</h2>
+    <div class="outcomes">
+      <div class="outcome">
+        <h4>Accelerate Decisions</h4>
+        <p>Help buyers, tenants, and stakeholders understand options more clearly and move faster with confidence.</p>
+      </div>
+      <div class="outcome">
+        <h4>Increase Value Per Deal</h4>
+        <p>Make upgrades, configurations, and premium choices easier to visualize and easier to select.</p>
+      </div>
+      <div class="outcome">
+        <h4>Create Recurring Revenue</h4>
+        <p>Extend value beyond development completion with digital twins, smart services, analytics, and operational intelligence.</p>
+      </div>
+      <div class="outcome">
+        <h4>Lower Operating Cost</h4>
+        <p>Reduce waste, improve system coordination, and make building operations more responsive and less reactive.</p>
+      </div>
+      <div class="outcome">
+        <h4>Reduce Energy Spend</h4>
+        <p>Use AI to manage occupancy-based energy decisions across floors, zones, and shared spaces.</p>
+      </div>
+      <div class="outcome">
+        <h4>Improve Asset Performance</h4>
+        <p>Give owners and operators the intelligence needed to improve comfort, efficiency, utilization, and long-term returns.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- In Action preview -->
+  <div class="sect">
+    <div class="sect-label">In Action</div>
+    <h2>See how Mixie Realty performs across <em>real-world</em> asset scenarios.</h2>
+    <p class="body-copy" style="max-width:560px;">From configurable pre-sales to operational intelligence, Mixie Realty is designed to support the full lifecycle of modern real estate assets.</p>
+    <div class="scenarios">
+      <div class="scenario">
+        <h4>Builder / Developer Sales Experience</h4>
+        <p>Show multiple building types, plans, finishes, and smart packages before construction is complete.</p>
+        <div class="ai-tag">AI in Action</div>
+        <p class="ai-copy" style="margin-top:0.4rem; font-size:0.78rem;">AI highlights relevant options and improves sales-path efficiency.</p>
+      </div>
+      <div class="scenario">
+        <h4>Residential Community Intelligence</h4>
+        <p>Coordinate community operations, resident services, monitoring, and amenity management in one environment.</p>
+        <div class="ai-tag">AI in Action</div>
+        <p class="ai-copy" style="margin-top:0.4rem; font-size:0.78rem;">AI supports service prioritization and community optimization.</p>
+      </div>
+      <div class="scenario">
+        <h4>Commercial Building Operations</h4>
+        <p>Use floor-by-floor occupancy and energy intelligence to improve cost, comfort, and operational control.</p>
+        <div class="ai-tag">AI in Action</div>
+        <p class="ai-copy" style="margin-top:0.4rem; font-size:0.78rem;">AI helps tune systems and identify cost-saving opportunities.</p>
+      </div>
+      <div class="scenario">
+        <h4>Digital Twin Monitoring</h4>
+        <p>Connect sensors, systems, and building data to a live operational layer.</p>
+        <div class="ai-tag">AI in Action</div>
+        <p class="ai-copy" style="margin-top:0.4rem; font-size:0.78rem;">AI detects anomalies and supports earlier intervention.</p>
+      </div>
+    </div>
+    <button class="in-action-link" onclick="showPage('inaction')">See Mixie Realty in Action</button>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- Cinematic band: Building operations -->
+  <div class="img-band">
+    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%271600%27%20height%3D%27600%27%3E%0A%20%20%3Crect%20width%3D%271600%27%20height%3D%27600%27%20fill%3D%27%230d1a3a%27%2F%3E%0A%20%20%3C%21--%20floor%20plan%20grid%20--%3E%0A%20%20%3Cline%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%2780%27%20y1%3D%270%27%20x2%3D%2780%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27160%27%20y1%3D%270%27%20x2%3D%27160%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27240%27%20y1%3D%270%27%20x2%3D%27240%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27320%27%20y1%3D%270%27%20x2%3D%27320%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27400%27%20y1%3D%270%27%20x2%3D%27400%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27480%27%20y1%3D%270%27%20x2%3D%27480%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27560%27%20y1%3D%270%27%20x2%3D%27560%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27640%27%20y1%3D%270%27%20x2%3D%27640%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27720%27%20y1%3D%270%27%20x2%3D%27720%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27800%27%20y1%3D%270%27%20x2%3D%27800%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27880%27%20y1%3D%270%27%20x2%3D%27880%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27960%27%20y1%3D%270%27%20x2%3D%27960%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271040%27%20y1%3D%270%27%20x2%3D%271040%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271120%27%20y1%3D%270%27%20x2%3D%271120%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271200%27%20y1%3D%270%27%20x2%3D%271200%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271280%27%20y1%3D%270%27%20x2%3D%271280%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271360%27%20y1%3D%270%27%20x2%3D%271360%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271440%27%20y1%3D%270%27%20x2%3D%271440%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271520%27%20y1%3D%270%27%20x2%3D%271520%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%0A%20%20%3Cline%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271600%27%20y2%3D%270%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%2780%27%20x2%3D%271600%27%20y2%3D%2780%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27160%27%20x2%3D%271600%27%20y2%3D%27160%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27240%27%20x2%3D%271600%27%20y2%3D%27240%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27320%27%20x2%3D%271600%27%20y2%3D%27320%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27400%27%20x2%3D%271600%27%20y2%3D%27400%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27480%27%20x2%3D%271600%27%20y2%3D%27480%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27560%27%20x2%3D%271600%27%20y2%3D%27560%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.06%27%20stroke-width%3D%271%27%2F%3E%0A%20%20%3C%21--%20building%20cross-section%20floors%20--%3E%0A%20%20%3Crect%20x%3D%27320.0%27%20y%3D%2760.0%27%20width%3D%27960.0%27%20height%3D%2766.0%27%20fill%3D%27%231e3278%27%20opacity%3D%270.6%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%27320.0%27%20y%3D%27144.0%27%20width%3D%27960.0%27%20height%3D%2766.0%27%20fill%3D%27%231e3278%27%20opacity%3D%270.6%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%27320.0%27%20y%3D%27228.00000000000003%27%20width%3D%27960.0%27%20height%3D%2766.0%27%20fill%3D%27%231e3278%27%20opacity%3D%270.6%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%27320.0%27%20y%3D%27312.0%27%20width%3D%27960.0%27%20height%3D%2766.0%27%20fill%3D%27%231e3278%27%20opacity%3D%270.6%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%27320.0%27%20y%3D%27396.00000000000006%27%20width%3D%27960.0%27%20height%3D%2766.0%27%20fill%3D%27%231e3278%27%20opacity%3D%270.6%27%20rx%3D%272%27%2F%3E%0A%20%20%3Crect%20x%3D%27336.0%27%20y%3D%2766.0%27%20width%3D%27927.9999999999999%27%20height%3D%2754.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.04%27%2F%3E%3Crect%20x%3D%27336.0%27%20y%3D%27150.0%27%20width%3D%27927.9999999999999%27%20height%3D%2754.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.07%27%2F%3E%3Crect%20x%3D%27336.0%27%20y%3D%27234.00000000000003%27%20width%3D%27927.9999999999999%27%20height%3D%2754.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.1%27%2F%3E%3Crect%20x%3D%27336.0%27%20y%3D%27318.0%27%20width%3D%27927.9999999999999%27%20height%3D%2754.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.13%27%2F%3E%3Crect%20x%3D%27336.0%27%20y%3D%27402.00000000000006%27%20width%3D%27927.9999999999999%27%20height%3D%2754.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.16%27%2F%3E%0A%20%20%3C%21--%20energy%20lines%20--%3E%0A%20%20%3Cline%20x1%3D%271280.0%27%20y1%3D%2790.0%27%20x2%3D%271440.0%27%20y2%3D%2790.0%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%273%27%20opacity%3D%270.5%27%2F%3E%3Cline%20x1%3D%271280.0%27%20y1%3D%27174.0%27%20x2%3D%271440.0%27%20y2%3D%27174.0%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%273%27%20opacity%3D%270.5%27%2F%3E%3Cline%20x1%3D%271280.0%27%20y1%3D%27258.0%27%20x2%3D%271440.0%27%20y2%3D%27258.0%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%273%27%20opacity%3D%270.5%27%2F%3E%3Cline%20x1%3D%271280.0%27%20y1%3D%27342.0%27%20x2%3D%271440.0%27%20y2%3D%27342.0%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%273%27%20opacity%3D%270.5%27%2F%3E%3Cline%20x1%3D%271280.0%27%20y1%3D%27426.00000000000006%27%20x2%3D%271440.0%27%20y2%3D%27426.00000000000006%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%273%27%20opacity%3D%270.5%27%2F%3E%0A%20%20%3C%21--%20sensor%20dots%20--%3E%0A%20%20%3Ccircle%20cx%3D%27400%27%20cy%3D%2793%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%27640%27%20cy%3D%2793%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%27880%27%20cy%3D%2793%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%271120%27%20cy%3D%2793%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%271360%27%20cy%3D%2793%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%27400%27%20cy%3D%27177%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%27640%27%20cy%3D%27177%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%27880%27%20cy%3D%27177%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%271120%27%20cy%3D%27177%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%271360%27%20cy%3D%27177%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%27400%27%20cy%3D%27261%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%27640%27%20cy%3D%27261%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%27880%27%20cy%3D%27261%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%271120%27%20cy%3D%27261%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%271360%27%20cy%3D%27261%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%27400%27%20cy%3D%27345%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%27640%27%20cy%3D%27345%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%27880%27%20cy%3D%27345%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%271120%27%20cy%3D%27345%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%271360%27%20cy%3D%27345%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%27400%27%20cy%3D%27429%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%27640%27%20cy%3D%27429%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%27880%27%20cy%3D%27429%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%271120%27%20cy%3D%27429%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%271360%27%20cy%3D%27429%27%20r%3D%274%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%0A%20%20%3Cellipse%20cx%3D%27800.0%27%20cy%3D%27300.0%27%20rx%3D%27560.0%27%20ry%3D%27210.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.04%27%2F%3E%0A%3C%2Fsvg%3E" alt="Smart building operations centre">
+    <div class="band-overlay"></div>
+    <div class="band-text">
+      <div class="eyebrow">AI Confidence</div>
+      <h2>AI you can deploy with <em>confidence</em>.</h2>
+    </div>
+  </div>
+
+  <!-- Trust -->
+  <div class="sect">
+    <div class="sect-label">AI Confidence</div>
+    <h2>AI you can deploy with <em>confidence</em>.</h2>
+    <p class="body-copy" style="max-width:600px;">Mixie Realty is designed to apply AI where it improves clarity, speed, and operational performance across the asset lifecycle. The platform approach emphasizes governed deployment, structured data use, operational visibility, and responsible intelligence.</p>
+    <div class="trust-grid">
+      <div class="trust-item">
+        <h4>Governed Intelligence</h4>
+        <p>AI is applied to real workflows, real operational systems, and real decision support — not as a cosmetic layer.</p>
+      </div>
+      <div class="trust-item">
+        <h4>Connected Data</h4>
+        <p>Digital models, user behavior, building telemetry, workflow activity, and operational signals feed a more useful intelligence environment.</p>
+      </div>
+      <div class="trust-item">
+        <h4>Human-Directed Control</h4>
+        <p>Users remain in control of the decisions that matter most, with AI supporting judgment, prioritization, and automation where it adds value.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final CTA -->
+  <div class="final-cta">
+    <div class="sect-label" style="justify-content:center;margin-bottom:1.2rem;">Get Started</div>
+    <h2>Bring intelligence to every stage of the asset lifecycle.</h2>
+    <p class="body-copy">Whether you are pre-selling a development, operating a residential community, or optimizing a commercial building, Mixie Realty helps turn real estate into a more visible, responsive, and higher-performing asset.</p>
+    <div class="cta-row">
+      <a class="btn-primary" href="javascript:void(0)" onclick="showPage('contact')">Book a Demo</a>
+      <a class="btn-outline" href="javascript:void(0)" onclick="showPage('contact')">Talk to the Mixie Realty Team</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════
+     PLATFORM PAGE
+══════════════════════════════════ -->
+<section id="platform">
+  <div class="page-hero">
+    <div class="eyebrow">The Platform</div>
+    <h1>The AI-native operating system for modern real estate.</h1>
+    <p class="sub">Mixie Realty connects immersive visualization, transaction intelligence, digital twins, building operations, and asset analytics in one unified platform.</p>
+    <a class="btn-primary" href="javascript:void(0)" onclick="showPage('contact')">Book a Platform Demo</a>
+  </div>
+
+  <div class="sect">
+    <div class="sect-label">How It Works</div>
+    <h2>One intelligence layer across the <em>real estate lifecycle</em>.</h2>
+    <p class="body-copy" style="max-width:640px;">Mixie Realty brings together digital representations of physical assets, live building signals, operational workflows, user behavior, and transactional activity — then applies AI to improve visibility, action, and performance.</p>
+    <p class="body-copy" style="max-width:640px;margin-top:1rem;">Data sources feed the Mixie AI layer. The AI layer supports recommendations, automation, optimization, and forecasting. The result is a more connected system for selling, operating, and improving assets.</p>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="sect">
+    <div class="sect-label">Platform Modules</div>
+    <h2>Five layers. <em>One</em> unified architecture.</h2>
+
+    <div style="margin-top:2.5rem;">
+      <div class="module open" onclick="toggleModule(this)">
+        <div class="module-header">
+          <h3>01 — Visualization & Configuration</h3>
+          <div class="module-toggle">−</div>
+        </div>
+        <div class="module-body">
+          <p class="body-copy">Mixie Realty helps teams present buildings and units in a way that buyers and stakeholders can understand immediately. That includes plan comparisons, finish and package variations, upgrade options, amenity presentation, and immersive walkthroughs.</p>
+          <div class="ai-tag" style="margin-top:1.2rem;">AI in Action</div>
+          <p class="ai-copy" style="margin-top:0.5rem;">AI personalizes the path through available options, predicts preference patterns, and helps prioritize the choices most likely to lead to faster, higher-value decisions.</p>
+        </div>
+      </div>
+      <div class="module" onclick="toggleModule(this)">
+        <div class="module-header">
+          <h3>02 — Sales & Transaction Intelligence</h3>
+          <div class="module-toggle">+</div>
+        </div>
+        <div class="module-body">
+          <p class="body-copy">Mixie Realty creates a more structured path from interest to agreement by supporting immersive presentation, lead progression, communication visibility, and workflow coordination.</p>
+          <div class="ai-tag" style="margin-top:1.2rem;">AI in Action</div>
+          <p class="ai-copy" style="margin-top:0.5rem;">AI scores intent, highlights stalled deals, recommends follow-up timing, and assists with documentation and process continuity.</p>
+        </div>
+      </div>
+      <div class="module" onclick="toggleModule(this)">
+        <div class="module-header">
+          <h3>03 — Digital Twins & Unified Operations</h3>
+          <div class="module-toggle">+</div>
+        </div>
+        <div class="module-body">
+          <p class="body-copy">Mixie Realty extends value beyond handover by connecting live building systems into a digital environment for visibility and control.</p>
+          <div class="ai-tag" style="margin-top:1.2rem;">AI in Action</div>
+          <p class="ai-copy" style="margin-top:0.5rem;">AI detects anomalies, identifies patterns across systems, and supports predictive maintenance and coordinated operational action.</p>
+        </div>
+      </div>
+      <div class="module" onclick="toggleModule(this)">
+        <div class="module-header">
+          <h3>04 — AI Floor-by-Floor Energy Management</h3>
+          <div class="module-toggle">+</div>
+        </div>
+        <div class="module-body">
+          <p class="body-copy">Mixie Realty helps buildings adapt energy behavior to actual use rather than static schedules.</p>
+          <div class="ai-tag" style="margin-top:1.2rem;">AI in Action</div>
+          <p class="ai-copy" style="margin-top:0.5rem;">AI learns occupancy patterns, identifies waste, recommends control adjustments, and supports lower energy spend with maintained comfort.</p>
+        </div>
+      </div>
+      <div class="module" onclick="toggleModule(this)">
+        <div class="module-header">
+          <h3>05 — Asset Intelligence & Portfolio Analytics</h3>
+          <div class="module-toggle">+</div>
+        </div>
+        <div class="module-body">
+          <p class="body-copy">Mixie Realty helps stakeholders understand building and portfolio behavior more clearly over time.</p>
+          <div class="ai-tag" style="margin-top:1.2rem;">AI in Action</div>
+          <p class="ai-copy" style="margin-top:0.5rem;">AI identifies underperforming assets, forecasts trends, and supports better capex and operational decisions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="sect">
+    <div class="sect-label">Lifecycle Continuity</div>
+    <h2>Use Mixie Realty before completion, at handover, and throughout <em>operations</em>.</h2>
+    <p class="body-copy" style="max-width:640px;">The same platform that helps visualize and sell a development can later support community operations, commercial building performance, energy optimization, and long-term asset intelligence. That continuity is what makes Mixie Realty more than a point solution.</p>
+  </div>
+
+  <div class="final-cta">
+    <h2>See the platform in context.</h2>
+    <div class="cta-row">
+      <a class="btn-primary" href="javascript:void(0)" onclick="showPage('contact')">Request a Platform Walkthrough</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     WHO WE SERVE PAGE
+══════════════════════════════════ -->
+<section id="who">
+  <div class="page-hero">
+    <div class="eyebrow">Who We Serve</div>
+    <h1>One platform. Distinct value for <em>every stakeholder</em>.</h1>
+    <p class="sub">Mixie Realty adapts to different roles across the real estate lifecycle while keeping one common foundation: AI-driven visibility, decision support, and operational intelligence.</p>
+  </div>
+
+  <div class="sect">
+    <div class="audience-grid">
+      <div class="aud-card" onclick="showPage('builders')" style="cursor:pointer">
+        <div class="aud-icon"></div>
+        <h3>Builders & Developers</h3>
+        <p class="body-copy">Mixie Realty helps development teams visualize every configuration path, accelerate pre-sales, and extend value beyond handover into recurring operational services.</p>
+        <div class="ai-tag" style="margin-top:1rem;">AI in Action</div>
+        <p class="ai-copy" style="font-size:0.78rem;margin-top:0.4rem;">AI personalizes buyer journeys and surfaces the options most likely to drive faster, higher-value decisions.</p>
+      </div>
+      <div class="aud-card" onclick="showPage('residential')" style="cursor:pointer">
+        <div class="aud-icon"></div>
+        <h3>Residential Communities</h3>
+        <p class="body-copy">Mixie Realty helps communities connect homes, amenities, infrastructure, and resident workflows into one service-ready environment.</p>
+        <div class="ai-tag" style="margin-top:1rem;">AI in Action</div>
+        <p class="ai-copy" style="font-size:0.78rem;margin-top:0.4rem;">AI helps optimize service response, community operations, and shared-space efficiency.</p>
+      </div>
+      <div class="aud-card" onclick="showPage('commercial')" style="cursor:pointer">
+        <div class="aud-icon"></div>
+        <h3>Commercial Owners & Operators</h3>
+        <p class="body-copy">Mixie Realty helps commercial assets improve efficiency, comfort, utilization, and asset performance.</p>
+        <div class="ai-tag" style="margin-top:1rem;">AI in Action</div>
+        <p class="ai-copy" style="font-size:0.78rem;margin-top:0.4rem;">AI supports occupancy-aware control, maintenance forecasting, and floor-level operational optimization.</p>
+      </div>
+      <div class="aud-card">
+        <div class="aud-icon"></div>
+        <h3>Property Managers</h3>
+        <p class="body-copy">Mixie Realty gives managers more visibility across systems, issues, and service workflows.</p>
+        <div class="ai-tag" style="margin-top:1rem;">AI in Action</div>
+        <p class="ai-copy" style="font-size:0.78rem;margin-top:0.4rem;">AI identifies anomalies early and helps prioritize action across the property.</p>
+      </div>
+      <div class="aud-card">
+        <div class="aud-icon"></div>
+        <h3>Agents & Brokers</h3>
+        <p class="body-copy">Mixie Realty helps brokers present assets more effectively and guide prospects more efficiently.</p>
+        <div class="ai-tag" style="margin-top:1rem;">AI in Action</div>
+        <p class="ai-copy" style="font-size:0.78rem;margin-top:0.4rem;">AI improves prioritization, next-step guidance, and engagement timing.</p>
+      </div>
+      <div class="aud-card">
+        <div class="aud-icon"></div>
+        <h3>Investors</h3>
+        <p class="body-copy">Mixie Realty helps investors understand real asset behavior more clearly across operating and performance dimensions.</p>
+        <div class="ai-tag" style="margin-top:1rem;">AI in Action</div>
+        <p class="ai-copy" style="font-size:0.78rem;margin-top:0.4rem;">AI surfaces patterns, comparative insights, and value levers across assets.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="final-cta">
+    <h2>Find the right deployment for your role and asset type.</h2>
+    <div class="cta-row">
+      <a class="btn-primary" href="javascript:void(0)" onclick="showPage('contact')">Talk to Mixie Realty</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     BUILDERS & DEVELOPERS PAGE
+══════════════════════════════════ -->
+<section id="builders">
+  <div class="page-hero">
+    <div class="eyebrow">Builders & Developers</div>
+    <h1>Sell before completion. Show every option clearly. <em>Extend value</em> after handover.</h1>
+    <p class="sub">Mixie Realty helps developers visualize building types, units, finishes, and upgrade paths in immersive environments — then carry the asset into smart operations and recurring service revenue.</p>
+    <a class="btn-primary" href="javascript:void(0)" onclick="showPage('contact')">Request a Builder / Developer Demo</a>
+  </div>
+
+  <div class="sect">
+    <div class="content-block">
+      <div class="inline-img-wrap">
+        <div>
+          <div class="sect-label">Visualize Every Option</div>
+          <h2>Let buyers see the full <em>decision landscape</em>.</h2>
+          <p class="body-copy">Present building types, elevations, unit mixes, floor plans, finish packages, appliance packages, smart-home bundles, and amenity options in one unified experience. Give buyers a clear way to compare what is available and why each option matters.</p>
+          <div class="ai-tag" style="margin-top:1.5rem;">AI in Action</div>
+          <p class="ai-copy" style="margin-top:0.5rem;">AI recommends the most relevant layouts and upgrade paths based on engagement patterns, browsing behavior, and buyer profile signals.</p>
+        </div>
+        <div class="inline-img">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27800%27%20height%3D%27600%27%3E%0A%20%20%3Crect%20width%3D%27800%27%20height%3D%27600%27%20fill%3D%27%231a2d6b%27%2F%3E%0A%20%20%3C%21--%20floor%20plan%20lines%20--%3E%0A%20%20%3Crect%20x%3D%2780.0%27%20y%3D%2760.0%27%20width%3D%27640.0%27%20height%3D%27480.0%27%20fill%3D%27none%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%272%27%20opacity%3D%270.4%27%2F%3E%0A%20%20%3C%21--%20rooms%20--%3E%0A%20%20%3Crect%20x%3D%2780.0%27%20y%3D%2760.0%27%20width%3D%27360.0%27%20height%3D%27270.0%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.3%27%2F%3E%0A%20%20%3Crect%20x%3D%27440.00000000000006%27%20y%3D%2760.0%27%20width%3D%27280.0%27%20height%3D%27210.0%27%20fill%3D%27%232a4099%27%20opacity%3D%270.25%27%2F%3E%0A%20%20%3Crect%20x%3D%2780.0%27%20y%3D%27330.0%27%20width%3D%27240.0%27%20height%3D%27210.0%27%20fill%3D%27%231e3480%27%20opacity%3D%270.3%27%2F%3E%0A%20%20%3Crect%20x%3D%27320.0%27%20y%3D%27330.0%27%20width%3D%27400.0%27%20height%3D%27210.0%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.25%27%2F%3E%0A%20%20%3C%21--%20room%20dividers%20--%3E%0A%20%20%3Cline%20x1%3D%27440.00000000000006%27%20y1%3D%2760.0%27%20x2%3D%27440.00000000000006%27%20y2%3D%27540.0%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%271.5%27%20opacity%3D%270.35%27%2F%3E%0A%20%20%3Cline%20x1%3D%2780.0%27%20y1%3D%27330.0%27%20x2%3D%27720.0%27%20y2%3D%27330.0%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%271.5%27%20opacity%3D%270.35%27%2F%3E%0A%20%20%3Cline%20x1%3D%27320.0%27%20y1%3D%27330.0%27%20x2%3D%27320.0%27%20y2%3D%27540.0%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%271%27%20opacity%3D%270.25%27%2F%3E%0A%20%20%3C%21--%20dimension%20marks%20--%3E%0A%20%20%3Ccircle%20cx%3D%2780%27%20cy%3D%2760%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%27720%27%20cy%3D%2760%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%27540%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%27720%27%20cy%3D%27540%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%27440%27%20cy%3D%27330%27%20r%3D%273%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6%27%2F%3E%0A%20%20%3Cellipse%20cx%3D%27400.0%27%20cy%3D%27300.0%27%20rx%3D%27320.0%27%20ry%3D%27240.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.03%27%2F%3E%0A%3C%2Fsvg%3E" alt="Architectural plans and developer sales centre">
+          <div class="inline-img-overlay"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule" style="margin: 3rem 0;"></div>
+
+    <div class="content-block">
+      <div class="inline-img-wrap flip">
+        <div>
+          <div class="sect-label">Accelerate Pre-Sales</div>
+          <h2>Shorten decision cycles without <em>reducing confidence</em>.</h2>
+          <p class="body-copy">When options are easier to understand, pre-sales move faster. Mixie Realty helps reduce reliance on static brochures and disconnected sales assets by turning the sales process into an interactive, guided environment.</p>
+          <div class="ai-tag" style="margin-top:1.5rem;">AI in Action</div>
+          <p class="ai-copy" style="margin-top:0.5rem;">AI highlights high-intent prospects, suggests next-best interactions, and identifies which configurations are most likely to drive conversion.</p>
+        </div>
+        <div class="inline-img">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27800%27%20height%3D%27600%27%3E%0A%20%20%3Crect%20width%3D%27800%27%20height%3D%27600%27%20fill%3D%27%231e3278%27%2F%3E%0A%20%20%3C%21--%20presentation%20screen%20--%3E%0A%20%20%3Crect%20x%3D%27120.0%27%20y%3D%2760.0%27%20width%3D%27560.0%27%20height%3D%27330.0%27%20fill%3D%27%232a4099%27%20rx%3D%274%27%20opacity%3D%270.8%27%2F%3E%0A%20%20%3Crect%20x%3D%27136.0%27%20y%3D%2772.0%27%20width%3D%27528.0%27%20height%3D%27306.0%27%20fill%3D%27%231a2d6b%27%20rx%3D%273%27%2F%3E%0A%20%20%3C%21--%20building%20on%20screen%20--%3E%0A%20%20%3Crect%20x%3D%27280.0%27%20y%3D%27120.0%27%20width%3D%27240.0%27%20height%3D%27240.0%27%20fill%3D%27%23243d8a%27%2F%3E%0A%20%20%3Crect%20x%3D%27288.0%27%20y%3D%27132.0%27%20width%3D%27224.00000000000003%27%20height%3D%2724.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.15%27%2F%3E%3Crect%20x%3D%27288.0%27%20y%3D%27168.0%27%20width%3D%27224.00000000000003%27%20height%3D%2724.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.15%27%2F%3E%3Crect%20x%3D%27288.0%27%20y%3D%27204.0%27%20width%3D%27224.00000000000003%27%20height%3D%2724.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.15%27%2F%3E%3Crect%20x%3D%27288.0%27%20y%3D%27240.0%27%20width%3D%27224.00000000000003%27%20height%3D%2724.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.15%27%2F%3E%3Crect%20x%3D%27288.0%27%20y%3D%27276.0%27%20width%3D%27224.00000000000003%27%20height%3D%2724.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.15%27%2F%3E%3Crect%20x%3D%27288.0%27%20y%3D%27312.0%27%20width%3D%27224.00000000000003%27%20height%3D%2724.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.15%27%2F%3E%0A%20%20%3C%21--%20screen%20glow%20--%3E%0A%20%20%3Crect%20x%3D%27136.0%27%20y%3D%2772.0%27%20width%3D%27528.0%27%20height%3D%27306.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.04%27%20rx%3D%273%27%2F%3E%0A%20%20%3C%21--%20audience%20silhouettes%20--%3E%0A%20%20%3Cellipse%20cx%3D%27160%27%20cy%3D%27491.99999999999994%27%20rx%3D%2720%27%20ry%3D%2725%27%20fill%3D%27%231a2d6b%27%20opacity%3D%270.8%27%2F%3E%3Cellipse%20cx%3D%27280%27%20cy%3D%27491.99999999999994%27%20rx%3D%2720%27%20ry%3D%2725%27%20fill%3D%27%231a2d6b%27%20opacity%3D%270.8%27%2F%3E%3Cellipse%20cx%3D%27400%27%20cy%3D%27491.99999999999994%27%20rx%3D%2720%27%20ry%3D%2725%27%20fill%3D%27%231a2d6b%27%20opacity%3D%270.8%27%2F%3E%3Cellipse%20cx%3D%27519%27%20cy%3D%27491.99999999999994%27%20rx%3D%2720%27%20ry%3D%2725%27%20fill%3D%27%231a2d6b%27%20opacity%3D%270.8%27%2F%3E%3Cellipse%20cx%3D%27640%27%20cy%3D%27491.99999999999994%27%20rx%3D%2720%27%20ry%3D%2725%27%20fill%3D%27%231a2d6b%27%20opacity%3D%270.8%27%2F%3E%0A%20%20%3Crect%20x%3D%27145%27%20y%3D%27491%27%20width%3D%2730%27%20height%3D%2725%27%20fill%3D%27%231a2d6b%27%20opacity%3D%270.8%27%2F%3E%3Crect%20x%3D%27265%27%20y%3D%27491%27%20width%3D%2730%27%20height%3D%2725%27%20fill%3D%27%231a2d6b%27%20opacity%3D%270.8%27%2F%3E%3Crect%20x%3D%27385%27%20y%3D%27491%27%20width%3D%2730%27%20height%3D%2725%27%20fill%3D%27%231a2d6b%27%20opacity%3D%270.8%27%2F%3E%3Crect%20x%3D%27504%27%20y%3D%27491%27%20width%3D%2730%27%20height%3D%2725%27%20fill%3D%27%231a2d6b%27%20opacity%3D%270.8%27%2F%3E%3Crect%20x%3D%27625%27%20y%3D%27491%27%20width%3D%2730%27%20height%3D%2725%27%20fill%3D%27%231a2d6b%27%20opacity%3D%270.8%27%2F%3E%0A%20%20%3Cellipse%20cx%3D%27400.0%27%20cy%3D%27210.0%27%20rx%3D%27320.0%27%20ry%3D%27180.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.04%27%2F%3E%0A%3C%2Fsvg%3E" alt="Sales team at property presentation">
+          <div class="inline-img-overlay"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule" style="margin: 3rem 0;"></div>
+
+    <div class="content-block">
+      <div class="inline-img-wrap">
+        <div>
+          <div class="sect-label">Increase Value Per Buyer</div>
+          <h2>Make premium choices easier to see and <em>easier to select</em>.</h2>
+          <p class="body-copy">Upgrade paths often underperform because buyers cannot visualize them clearly. Mixie Realty helps present premium selections in context so buyers can understand the value difference more easily.</p>
+          <div class="ai-tag" style="margin-top:1.5rem;">AI in Action</div>
+          <p class="ai-copy" style="margin-top:0.5rem;">AI predicts upgrade propensity, recommends bundle combinations, and helps surface higher-value options at the right point in the buyer journey.</p>
+        </div>
+        <div class="inline-img">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27800%27%20height%3D%27600%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27rm%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%231e3278%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%230d1a3a%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%27800%27%20height%3D%27600%27%20fill%3D%27url%28%23rm%29%27%2F%3E%0A%20%20%3C%21--%20floor%20--%3E%0A%20%20%3Crect%20x%3D%270%27%20y%3D%27432.0%27%20width%3D%27800%27%20height%3D%27168.00000000000003%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.5%27%2F%3E%0A%20%20%3Cline%20x1%3D%27-60%27%20y1%3D%27432.0%27%20x2%3D%270%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27432.0%27%20x2%3D%2760%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%2760%27%20y1%3D%27432.0%27%20x2%3D%27120%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27120%27%20y1%3D%27432.0%27%20x2%3D%27180%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27180%27%20y1%3D%27432.0%27%20x2%3D%27240%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27240%27%20y1%3D%27432.0%27%20x2%3D%27300%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27300%27%20y1%3D%27432.0%27%20x2%3D%27360%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27360%27%20y1%3D%27432.0%27%20x2%3D%27420%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27420%27%20y1%3D%27432.0%27%20x2%3D%27480%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27480%27%20y1%3D%27432.0%27%20x2%3D%27540%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27540%27%20y1%3D%27432.0%27%20x2%3D%27600%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27600%27%20y1%3D%27432.0%27%20x2%3D%27660%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27660%27%20y1%3D%27432.0%27%20x2%3D%27720%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27720%27%20y1%3D%27432.0%27%20x2%3D%27780%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%3Cline%20x1%3D%27780%27%20y1%3D%27432.0%27%20x2%3D%27840%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.08%27%2F%3E%0A%20%20%3C%21--%20window%20--%3E%0A%20%20%3Crect%20x%3D%27240.0%27%20y%3D%2730.0%27%20width%3D%27320.0%27%20height%3D%27360.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.06%27%20rx%3D%272%27%2F%3E%0A%20%20%3Cline%20x1%3D%27400.0%27%20y1%3D%2730.0%27%20x2%3D%27400.0%27%20y2%3D%27390.0%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%271%27%20opacity%3D%270.2%27%2F%3E%0A%20%20%3Cline%20x1%3D%27240.0%27%20y1%3D%27210.0%27%20x2%3D%27560.0%27%20y2%3D%27210.0%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%271%27%20opacity%3D%270.2%27%2F%3E%0A%20%20%3C%21--%20furniture%20silhouettes%20--%3E%0A%20%20%3Crect%20x%3D%2780.0%27%20y%3D%27360.0%27%20width%3D%27280.0%27%20height%3D%2772.0%27%20fill%3D%27%232a4099%27%20rx%3D%273%27%20opacity%3D%270.8%27%2F%3E%0A%20%20%3Crect%20x%3D%27463.99999999999994%27%20y%3D%27360.0%27%20width%3D%27200.0%27%20height%3D%2772.0%27%20fill%3D%27%231e3480%27%20rx%3D%273%27%20opacity%3D%270.7%27%2F%3E%0A%20%20%3Cellipse%20cx%3D%27400.0%27%20cy%3D%27210.0%27%20rx%3D%27280.0%27%20ry%3D%27180.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.04%27%2F%3E%0A%3C%2Fsvg%3E" alt="Luxury interior with premium finishes">
+          <div class="inline-img-overlay"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule" style="margin: 3rem 0;"></div>
+
+    <div class="content-block">
+      <div class="inline-img-wrap flip">
+        <div>
+          <div class="sect-label">Post-Completion Revenue</div>
+          <h2>Stay connected to the <em>asset after delivery</em>.</h2>
+          <p class="body-copy">Mixie Realty extends beyond development and pre-sales into ongoing building and community intelligence. Developers can support smart operations, service packages, monitoring, analytics, and connected property functions after handover.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.5rem;">
+            <span style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue-light);border:1px solid var(--blue-border);padding:0.3rem 0.7rem;border-radius:1px;background:var(--blue-glow);">HVAC</span>
+            <span style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue-light);border:1px solid var(--blue-border);padding:0.3rem 0.7rem;border-radius:1px;background:var(--blue-glow);">Security</span>
+            <span style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue-light);border:1px solid var(--blue-border);padding:0.3rem 0.7rem;border-radius:1px;background:var(--blue-glow);">Lighting</span>
+            <span style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue-light);border:1px solid var(--blue-border);padding:0.3rem 0.7rem;border-radius:1px;background:var(--blue-glow);">Network Infrastructure</span>
+            <span style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue-light);border:1px solid var(--blue-border);padding:0.3rem 0.7rem;border-radius:1px;background:var(--blue-glow);">Leak Detection</span>
+            <span style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue-light);border:1px solid var(--blue-border);padding:0.3rem 0.7rem;border-radius:1px;background:var(--blue-glow);">Occupancy Intelligence</span>
+            <span style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue-light);border:1px solid var(--blue-border);padding:0.3rem 0.7rem;border-radius:1px;background:var(--blue-glow);">Amenity Operations</span>
+            <span style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue-light);border:1px solid var(--blue-border);padding:0.3rem 0.7rem;border-radius:1px;background:var(--blue-glow);">Resident Services</span>
+          </div>
+          <div class="ai-tag" style="margin-top:1.5rem;">AI in Action</div>
+          <p class="ai-copy" style="margin-top:0.5rem;">AI helps prioritize service opportunities, interpret building behavior, flag inefficiencies, and support a recurring intelligence model after completion.</p>
+        </div>
+        <div class="inline-img">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27800%27%20height%3D%27600%27%3E%0A%20%20%3Crect%20width%3D%27800%27%20height%3D%27600%27%20fill%3D%27%231a2d6b%27%2F%3E%0A%20%20%3C%21--%20dashboard%20frame%20--%3E%0A%20%20%3Crect%20x%3D%2780.0%27%20y%3D%2772.0%27%20width%3D%27640.0%27%20height%3D%27450.0%27%20fill%3D%27%231e3278%27%20rx%3D%274%27%20opacity%3D%270.9%27%2F%3E%0A%20%20%3C%21--%20top%20bar%20--%3E%0A%20%20%3Crect%20x%3D%2780.0%27%20y%3D%2772.0%27%20width%3D%27640.0%27%20height%3D%2748.0%27%20fill%3D%27%232a4099%27%20rx%3D%274%27%20opacity%3D%270.8%27%2F%3E%0A%20%20%3C%21--%20charts%20--%3E%0A%20%20%3Crect%20x%3D%27120.0%27%20y%3D%27330.0%27%20width%3D%2736.0%27%20height%3D%27150.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.5%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%27172.0%27%20y%3D%27300.0%27%20width%3D%2736.0%27%20height%3D%27180.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.56%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%27224.0%27%20y%3D%27270.0%27%20width%3D%2736.0%27%20height%3D%27210.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.62%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%27276.0%27%20y%3D%27240.0%27%20width%3D%2736.0%27%20height%3D%27240.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.6799999999999999%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%27328.0%27%20y%3D%27210.0%27%20width%3D%2736.0%27%20height%3D%27270.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.74%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%27380.0%27%20y%3D%27180.0%27%20width%3D%2736.0%27%20height%3D%27300.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.8%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%27432.0%27%20y%3D%27150.0%27%20width%3D%2736.0%27%20height%3D%27330.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.86%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%27484.0%27%20y%3D%27120.0%27%20width%3D%2736.0%27%20height%3D%27360.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.9199999999999999%27%20rx%3D%272%27%2F%3E%0A%20%20%3C%21--%20line%20graph%20--%3E%0A%20%20%3Cpolyline%20points%3D%27120.0%2C300.0%20200.0%2C228.0%20280.0%2C252.0%20360.0%2C180.0%20440.00000000000006%2C210.0%20520.0%2C150.0%20600.0%2C168.00000000000003%20680.0%2C132.0%27%20%0A%20%20%20%20fill%3D%27none%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%272.5%27%20opacity%3D%270.7%27%2F%3E%0A%20%20%3C%21--%20stat%20boxes%20--%3E%0A%20%20%3Crect%20x%3D%27120.0%27%20y%3D%27132.0%27%20width%3D%27144.0%27%20height%3D%2760.0%27%20fill%3D%27%23243d8a%27%20rx%3D%272%27%2F%3E%0A%20%20%3Crect%20x%3D%27304.0%27%20y%3D%27132.0%27%20width%3D%27144.0%27%20height%3D%2760.0%27%20fill%3D%27%23243d8a%27%20rx%3D%272%27%2F%3E%0A%20%20%3Crect%20x%3D%27488.0%27%20y%3D%27132.0%27%20width%3D%27144.0%27%20height%3D%2760.0%27%20fill%3D%27%234db3d4%27%20rx%3D%272%27%20opacity%3D%270.3%27%2F%3E%0A%3C%2Fsvg%3E" alt="Smart building operations dashboard">
+          <div class="inline-img-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="final-cta">
+    <h2>Use AI to improve sales today and create recurring value tomorrow.</h2>
+    <div class="cta-row">
+      <a class="btn-primary" href="javascript:void(0)" onclick="showPage('contact')">Talk to Mixie Realty About Developer Deployments</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     RESIDENTIAL COMMUNITIES PAGE
+══════════════════════════════════ -->
+<section id="residential">
+  <!-- Cinematic band hero -->
+  <div class="img-band" style="height:340px;margin-top:64px;">
+    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%271600%27%20height%3D%27600%27%3E%0A%20%20%3Crect%20width%3D%271600%27%20height%3D%27600%27%20fill%3D%27%231a2d6b%27%2F%3E%0A%20%20%3Cline%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%2760%27%20y1%3D%270%27%20x2%3D%2760%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27120%27%20y1%3D%270%27%20x2%3D%27120%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27180%27%20y1%3D%270%27%20x2%3D%27180%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27240%27%20y1%3D%270%27%20x2%3D%27240%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27300%27%20y1%3D%270%27%20x2%3D%27300%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27360%27%20y1%3D%270%27%20x2%3D%27360%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27420%27%20y1%3D%270%27%20x2%3D%27420%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27480%27%20y1%3D%270%27%20x2%3D%27480%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27540%27%20y1%3D%270%27%20x2%3D%27540%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27600%27%20y1%3D%270%27%20x2%3D%27600%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27660%27%20y1%3D%270%27%20x2%3D%27660%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27720%27%20y1%3D%270%27%20x2%3D%27720%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27780%27%20y1%3D%270%27%20x2%3D%27780%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27840%27%20y1%3D%270%27%20x2%3D%27840%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27900%27%20y1%3D%270%27%20x2%3D%27900%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%27960%27%20y1%3D%270%27%20x2%3D%27960%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271020%27%20y1%3D%270%27%20x2%3D%271020%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271080%27%20y1%3D%270%27%20x2%3D%271080%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271140%27%20y1%3D%270%27%20x2%3D%271140%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271200%27%20y1%3D%270%27%20x2%3D%271200%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271260%27%20y1%3D%270%27%20x2%3D%271260%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271320%27%20y1%3D%270%27%20x2%3D%271320%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271380%27%20y1%3D%270%27%20x2%3D%271380%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271440%27%20y1%3D%270%27%20x2%3D%271440%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271500%27%20y1%3D%270%27%20x2%3D%271500%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%3Cline%20x1%3D%271560%27%20y1%3D%270%27%20x2%3D%271560%27%20y2%3D%27600%27%20stroke%3D%27%234db3d4%27%20stroke-opacity%3D%270.04%27%20stroke-width%3D%271%27%2F%3E%0A%20%20%3C%21--%20community%20layout%20--%3E%0A%20%20%3Crect%20x%3D%27100%27%20y%3D%2780%27%20width%3D%27110%27%20height%3D%2790%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.7%27%20rx%3D%273%27%2F%3E%3Cpolygon%20points%3D%27100%2C80%20155%2C40%20210%2C80%27%20fill%3D%27%232a4099%27%20opacity%3D%270.8%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%2780%27%20width%3D%27110%27%20height%3D%2790%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.7%27%20rx%3D%273%27%2F%3E%3Cpolygon%20points%3D%27280%2C80%20335%2C40%20390%2C80%27%20fill%3D%27%232a4099%27%20opacity%3D%270.8%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%2780%27%20width%3D%27110%27%20height%3D%2790%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.7%27%20rx%3D%273%27%2F%3E%3Cpolygon%20points%3D%27460%2C80%20515%2C40%20570%2C80%27%20fill%3D%27%232a4099%27%20opacity%3D%270.8%27%2F%3E%3Crect%20x%3D%27640%27%20y%3D%2780%27%20width%3D%27110%27%20height%3D%2790%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.7%27%20rx%3D%273%27%2F%3E%3Cpolygon%20points%3D%27640%2C80%20695%2C40%20750%2C80%27%20fill%3D%27%232a4099%27%20opacity%3D%270.8%27%2F%3E%3Crect%20x%3D%27820%27%20y%3D%2780%27%20width%3D%27110%27%20height%3D%2790%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.7%27%20rx%3D%273%27%2F%3E%3Cpolygon%20points%3D%27820%2C80%20875%2C40%20930%2C80%27%20fill%3D%27%232a4099%27%20opacity%3D%270.8%27%2F%3E%3Crect%20x%3D%271000%27%20y%3D%2780%27%20width%3D%27110%27%20height%3D%2790%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.7%27%20rx%3D%273%27%2F%3E%3Cpolygon%20points%3D%271000%2C80%201055%2C40%201110%2C80%27%20fill%3D%27%232a4099%27%20opacity%3D%270.8%27%2F%3E%3Crect%20x%3D%271180%27%20y%3D%2780%27%20width%3D%27110%27%20height%3D%2790%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.7%27%20rx%3D%273%27%2F%3E%3Cpolygon%20points%3D%271180%2C80%201235%2C40%201290%2C80%27%20fill%3D%27%232a4099%27%20opacity%3D%270.8%27%2F%3E%3Crect%20x%3D%271360%27%20y%3D%2780%27%20width%3D%27110%27%20height%3D%2790%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.7%27%20rx%3D%273%27%2F%3E%3Cpolygon%20points%3D%271360%2C80%201415%2C40%201470%2C80%27%20fill%3D%27%232a4099%27%20opacity%3D%270.8%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%27240%27%20width%3D%27110%27%20height%3D%2790%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.7%27%20rx%3D%273%27%2F%3E%3Cpolygon%20points%3D%27100%2C240%20155%2C200%20210%2C240%27%20fill%3D%27%232a4099%27%20opacity%3D%270.8%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27240%27%20width%3D%27110%27%20height%3D%2790%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.7%27%20rx%3D%273%27%2F%3E%3Cpolygon%20points%3D%27280%2C240%20335%2C200%20390%2C240%27%20fill%3D%27%232a4099%27%20opacity%3D%270.8%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%27240%27%20width%3D%27110%27%20height%3D%2790%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.7%27%20rx%3D%273%27%2F%3E%3Cpolygon%20points%3D%27460%2C240%20515%2C200%20570%2C240%27%20fill%3D%27%232a4099%27%20opacity%3D%270.8%27%2F%3E%3Crect%20x%3D%27640%27%20y%3D%27240%27%20width%3D%27110%27%20height%3D%2790%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.7%27%20rx%3D%273%27%2F%3E%3Cpolygon%20points%3D%27640%2C240%20695%2C200%20750%2C240%27%20fill%3D%27%232a4099%27%20opacity%3D%270.8%27%2F%3E%3Crect%20x%3D%27820%27%20y%3D%27240%27%20width%3D%27110%27%20height%3D%2790%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.7%27%20rx%3D%273%27%2F%3E%3Cpolygon%20points%3D%27820%2C240%20875%2C200%20930%2C240%27%20fill%3D%27%232a4099%27%20opacity%3D%270.8%27%2F%3E%3Crect%20x%3D%271000%27%20y%3D%27240%27%20width%3D%27110%27%20height%3D%2790%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.7%27%20rx%3D%273%27%2F%3E%3Cpolygon%20points%3D%271000%2C240%201055%2C200%201110%2C240%27%20fill%3D%27%232a4099%27%20opacity%3D%270.8%27%2F%3E%3Crect%20x%3D%271180%27%20y%3D%27240%27%20width%3D%27110%27%20height%3D%2790%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.7%27%20rx%3D%273%27%2F%3E%3Cpolygon%20points%3D%271180%2C240%201235%2C200%201290%2C240%27%20fill%3D%27%232a4099%27%20opacity%3D%270.8%27%2F%3E%3Crect%20x%3D%271360%27%20y%3D%27240%27%20width%3D%27110%27%20height%3D%2790%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.7%27%20rx%3D%273%27%2F%3E%3Cpolygon%20points%3D%271360%2C240%201415%2C200%201470%2C240%27%20fill%3D%27%232a4099%27%20opacity%3D%270.8%27%2F%3E%0A%20%20%3C%21--%20main%20road%20--%3E%0A%20%20%3Crect%20x%3D%270%27%20y%3D%27312.0%27%20width%3D%271600%27%20height%3D%2720%27%20fill%3D%27%230d1a3a%27%20opacity%3D%270.7%27%2F%3E%0A%20%20%3Cline%20x1%3D%270%27%20y1%3D%27322.0%27%20x2%3D%271600%27%20y2%3D%27322.0%27%20stroke%3D%27%234db3d4%27%20stroke-width%3D%271%27%20opacity%3D%270.2%27%20stroke-dasharray%3D%2720%2010%27%2F%3E%0A%20%20%3C%21--%20park%20--%3E%0A%20%20%3Cellipse%20cx%3D%27800.0%27%20cy%3D%27312.0%27%20rx%3D%2780%27%20ry%3D%2760%27%20fill%3D%27%231e3a6e%27%20opacity%3D%270.6%27%2F%3E%0A%20%20%3Cellipse%20cx%3D%27800.0%27%20cy%3D%27312.0%27%20rx%3D%27800.0%27%20ry%3D%27240.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.04%27%2F%3E%0A%3C%2Fsvg%3E" alt="Residential community aerial">
+    <div class="band-overlay"></div>
+    <div class="band-text">
+      <div class="eyebrow">Residential Communities</div>
+      <h2>Turn communities into <em>intelligent</em>, service-ready environments.</h2>
+    </div>
+  </div>
+  <div class="page-hero" style="padding-top:3rem;border-top:none;">
+    <p class="sub">Mixie Realty helps residential communities connect homes, amenities, services, building systems, and resident experiences in one AI-guided operating layer.</p>
+    <a class="btn-primary" href="javascript:void(0)" onclick="showPage('contact')">Explore Community Intelligence</a>
+  </div>
+
+  <div class="sect">
+    <div class="content-block">
+      <div class="sect-label">Community-Wide Visibility</div>
+      <h2>See the community as one <em>connected environment</em>.</h2>
+      <p class="body-copy" style="max-width:620px;">Move beyond isolated systems and disconnected handoffs. Mixie Realty gives operators a clearer digital view of the community, from homes and amenities to gates, common areas, infrastructure, and service workflows.</p>
+      <div class="ai-tag" style="margin-top:1.5rem;">AI in Action</div>
+      <p class="ai-copy" style="margin-top:0.5rem; max-width:500px;">AI interprets patterns across the environment, helping surface operational anomalies, demand trends, and service priorities.</p>
+    </div>
+    <div class="rule" style="margin:3rem 0;"></div>
+    <div class="content-block">
+      <div class="sect-label">Resident Experience</div>
+      <h2>Improve service without <em>adding complexity</em>.</h2>
+      <p class="body-copy" style="max-width:620px;">Support resident onboarding, service requests, amenity access, communications, and issue response through a more coordinated digital environment.</p>
+      <div class="ai-tag" style="margin-top:1.5rem;">AI in Action</div>
+      <p class="ai-copy" style="margin-top:0.5rem; max-width:500px;">AI helps route requests, prioritize recurring issues, forecast service demand, and improve resident response quality over time.</p>
+    </div>
+    <div class="rule" style="margin:3rem 0;"></div>
+    <div class="content-block">
+      <div class="sect-label">Smart Infrastructure</div>
+      <h2>Bring operational systems into one <em>visible layer</em>.</h2>
+      <p class="body-copy" style="max-width:620px;">Monitor lighting, access, leak detection, environmental signals, connectivity, and shared infrastructure through a more unified property intelligence model.</p>
+      <div class="ai-tag" style="margin-top:1.5rem;">AI in Action</div>
+      <p class="ai-copy" style="margin-top:0.5rem; max-width:500px;">AI detects exceptions, highlights unusual patterns, and supports earlier action before issues become larger disruptions.</p>
+    </div>
+    <div class="rule" style="margin:3rem 0;"></div>
+    <div class="content-block">
+      <div class="sect-label">Community Energy</div>
+      <h2>Use AI to make community operations <em>more efficient</em>.</h2>
+      <p class="body-copy" style="max-width:620px;">Apply intelligent control to shared spaces, amenities, and infrastructure so the community operates more responsively and more efficiently over time.</p>
+      <div class="ai-tag" style="margin-top:1.5rem;">AI in Action</div>
+      <p class="ai-copy" style="margin-top:0.5rem; max-width:500px;">AI learns usage patterns, supports occupancy-aware adjustments, and helps reduce avoidable operating cost.</p>
+    </div>
+  </div>
+
+  <div class="final-cta">
+    <h2>Create a smarter community operating model.</h2>
+    <div class="cta-row">
+      <a class="btn-primary" href="javascript:void(0)" onclick="showPage('contact')">Request a Residential Community Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     COMMERCIAL BUILDINGS PAGE
+══════════════════════════════════ -->
+<section id="commercial">
+  <!-- Cinematic band hero -->
+  <div class="img-band" style="height:340px;margin-top:64px;">
+    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%271600%27%20height%3D%27600%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27tw%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%270%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%231a2d6b%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2750%25%27%20stop-color%3D%27%232a4099%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%231a2d6b%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%271600%27%20height%3D%27600%27%20fill%3D%27%230d1a3a%27%2F%3E%0A%20%20%3C%21--%20main%20tower%20--%3E%0A%20%20%3Crect%20x%3D%27480.0%27%20y%3D%2730.0%27%20width%3D%27640.0%27%20height%3D%27570.0%27%20fill%3D%27url%28%23tw%29%27%2F%3E%0A%20%20%3C%21--%20glass%20panels%20--%3E%0A%20%20%3Crect%20x%3D%27496.0%27%20y%3D%2736.0%27%20width%3D%27608.0%27%20height%3D%2733.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.06%27%2F%3E%3Crect%20x%3D%27496.0%27%20y%3D%2775.0%27%20width%3D%27608.0%27%20height%3D%2733.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.1%27%2F%3E%3Crect%20x%3D%27496.0%27%20y%3D%27114.0%27%20width%3D%27608.0%27%20height%3D%2733.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.14%27%2F%3E%3Crect%20x%3D%27496.0%27%20y%3D%27153.0%27%20width%3D%27608.0%27%20height%3D%2733.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.06%27%2F%3E%3Crect%20x%3D%27496.0%27%20y%3D%27192.0%27%20width%3D%27608.0%27%20height%3D%2733.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.1%27%2F%3E%3Crect%20x%3D%27496.0%27%20y%3D%27231.0%27%20width%3D%27608.0%27%20height%3D%2733.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.14%27%2F%3E%3Crect%20x%3D%27496.0%27%20y%3D%27270.0%27%20width%3D%27608.0%27%20height%3D%2733.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.06%27%2F%3E%3Crect%20x%3D%27496.0%27%20y%3D%27309.0%27%20width%3D%27608.0%27%20height%3D%2733.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.1%27%2F%3E%3Crect%20x%3D%27496.0%27%20y%3D%27348.0%27%20width%3D%27608.0%27%20height%3D%2733.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.14%27%2F%3E%3Crect%20x%3D%27496.0%27%20y%3D%27387.0%27%20width%3D%27608.0%27%20height%3D%2733.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.06%27%2F%3E%3Crect%20x%3D%27496.0%27%20y%3D%27426.0%27%20width%3D%27608.0%27%20height%3D%2733.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.1%27%2F%3E%3Crect%20x%3D%27496.0%27%20y%3D%27465.0%27%20width%3D%27608.0%27%20height%3D%2733.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.14%27%2F%3E%3Crect%20x%3D%27496.0%27%20y%3D%27504.0%27%20width%3D%27608.0%27%20height%3D%2733.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.06%27%2F%3E%3Crect%20x%3D%27496.0%27%20y%3D%27543.0%27%20width%3D%27608.0%27%20height%3D%2733.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.1%27%2F%3E%0A%20%20%3Cline%20x1%3D%27480.0%27%20y1%3D%2730.0%27%20x2%3D%27480.0%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%271%27%20opacity%3D%270.2%27%2F%3E%3Cline%20x1%3D%27640.0%27%20y1%3D%2730.0%27%20x2%3D%27640.0%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%271%27%20opacity%3D%270.2%27%2F%3E%3Cline%20x1%3D%27800.0%27%20y1%3D%2730.0%27%20x2%3D%27800.0%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%271%27%20opacity%3D%270.2%27%2F%3E%3Cline%20x1%3D%27960.0%27%20y1%3D%2730.0%27%20x2%3D%27960.0%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%271%27%20opacity%3D%270.2%27%2F%3E%3Cline%20x1%3D%271120.0%27%20y1%3D%2730.0%27%20x2%3D%271120.0%27%20y2%3D%27600%27%20stroke%3D%27%237dd4ea%27%20stroke-width%3D%271%27%20opacity%3D%270.2%27%2F%3E%0A%20%20%3C%21--%20flanking%20buildings%20--%3E%0A%20%20%3Crect%20x%3D%2780.0%27%20y%3D%27210.0%27%20width%3D%27352.0%27%20height%3D%27390.0%27%20fill%3D%27%231e3278%27%20opacity%3D%270.7%27%2F%3E%0A%20%20%3Crect%20x%3D%271168.0%27%20y%3D%27150.0%27%20width%3D%27352.0%27%20height%3D%27450.0%27%20fill%3D%27%23243d8a%27%20opacity%3D%270.7%27%2F%3E%0A%20%20%3C%21--%20sky%20glow%20--%3E%0A%20%20%3Cellipse%20cx%3D%27800.0%27%20cy%3D%2760.0%27%20rx%3D%27480.0%27%20ry%3D%27120.0%27%20fill%3D%27%234db3d4%27%20opacity%3D%270.08%27%2F%3E%0A%3C%2Fsvg%3E" alt="Commercial glass tower">
+    <div class="band-overlay"></div>
+    <div class="band-text">
+      <div class="eyebrow">Commercial Buildings</div>
+      <h2>Run commercial assets with <em>floor-by-floor intelligence</em>.</h2>
+    </div>
+  </div>
+  <div class="page-hero" style="padding-top:3rem;border-top:none;">
+    <p class="sub">Mixie Realty helps owners, operators, and leaseholders reduce cost, improve comfort, and strengthen asset performance through digital twins, occupancy-aware AI, and unified building operations.</p>
+    <a class="btn-primary" href="javascript:void(0)" onclick="showPage('contact')">Explore Commercial Building Intelligence</a>
+  </div>
+
+  <div class="sect">
+    <div class="content-block">
+      <div class="sect-label">Occupancy & Space Intelligence</div>
+      <h2>Understand how the building is <em>actually being used</em>.</h2>
+      <p class="body-copy" style="max-width:620px;">Commercial assets perform better when operating decisions reflect real usage. Mixie Realty helps translate floor-level and common-area activity into a clearer understanding of occupancy, utilization, and performance.</p>
+      <div class="ai-tag" style="margin-top:1.5rem;">AI in Action</div>
+      <p class="ai-copy" style="margin-top:0.5rem; max-width:500px;">AI identifies usage patterns, flags underutilized space, and helps operators adjust services and planning around how people actually use the asset.</p>
+    </div>
+    <div class="rule" style="margin:3rem 0;"></div>
+    <div class="content-block">
+      <div class="sect-label">AI Energy Management</div>
+      <h2>Manage energy <em>dynamically</em>, not statically.</h2>
+      <p class="body-copy" style="max-width:620px;">Move beyond schedule-based energy behavior. Mixie Realty helps control energy floor by floor, zone by zone, and common space by common space using occupancy signals, sensor data, and operational logic.</p>
+      <div class="ai-tag" style="margin-top:1.5rem;">AI in Action</div>
+      <p class="ai-copy" style="margin-top:0.5rem; max-width:500px;">AI learns energy and occupancy patterns, forecasts likely use, recommends adjustments, and helps reduce waste while maintaining occupant comfort.</p>
+    </div>
+    <div class="rule" style="margin:3rem 0;"></div>
+    <div class="content-block">
+      <div class="sect-label">Integrated Systems</div>
+      <h2>Coordinate HVAC, lighting, security, and infrastructure in one <em>operational view</em>.</h2>
+      <p class="body-copy" style="max-width:620px;">Bring critical systems into a shared digital layer that improves visibility across the building and reduces fragmentation across teams and tools.</p>
+      <div class="ai-tag" style="margin-top:1.5rem;">AI in Action</div>
+      <p class="ai-copy" style="margin-top:0.5rem; max-width:500px;">AI correlates signals across systems, identifies anomalies, and supports better decisions before small issues become larger failures.</p>
+    </div>
+    <div class="rule" style="margin:3rem 0;"></div>
+    <div class="content-block">
+      <div class="sect-label">Predictive Maintenance</div>
+      <h2>Move from reactive management to <em>earlier intervention</em>.</h2>
+      <p class="body-copy" style="max-width:620px;">Operational issues create cost, disruption, and reputational friction. Mixie Realty helps teams detect problems earlier and respond with more precision.</p>
+      <div class="ai-tag" style="margin-top:1.5rem;">AI in Action</div>
+      <p class="ai-copy" style="margin-top:0.5rem; max-width:500px;">AI supports predictive maintenance by identifying irregular patterns, probable failure signals, and recommended response priorities.</p>
+    </div>
+  </div>
+
+  <div class="final-cta">
+    <h2>Bring intelligence to every floor of the building.</h2>
+    <div class="cta-row">
+      <a class="btn-primary" href="javascript:void(0)" onclick="showPage('contact')">Request a Commercial Building Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     AI FOUNDATION PAGE
+══════════════════════════════════ -->
+<section id="ai">
+  <div class="page-hero">
+    <div class="eyebrow">AI Foundation</div>
+    <h1>AI built into the platform, <em>not bolted onto it</em>.</h1>
+    <p class="sub">Mixie Realty applies AI across visualization, sales, operations, energy management, and asset intelligence so users can move from static information to guided action.</p>
+    <a class="btn-primary" href="javascript:void(0)" onclick="showPage('contact')">Explore AI Across the Platform</a>
+  </div>
+
+  <div class="sect">
+    <div class="sect-label">Where AI Works</div>
+    <h2>AI applied where it improves <em>real outcomes</em>.</h2>
+    <p class="body-copy" style="max-width:640px;">Mixie Realty uses AI to support the decisions and workflows that matter across the asset lifecycle. That includes buyer guidance, lead prioritization, transaction assistance, system monitoring, energy control, operational forecasting, and portfolio insight.</p>
+    <div class="ai-function-grid">
+      <div class="ai-func">
+        <h4>Visualization</h4>
+        <p>AI helps interpret user behavior and recommend the most relevant unit types, building options, and upgrade paths.</p>
+      </div>
+      <div class="ai-func">
+        <h4>Sales</h4>
+        <p>AI helps score leads, identify next-best actions, and keep opportunities moving.</p>
+      </div>
+      <div class="ai-func">
+        <h4>Transactions</h4>
+        <p>AI helps extract data, detect inconsistencies, and reduce workflow friction.</p>
+      </div>
+      <div class="ai-func">
+        <h4>Operations</h4>
+        <p>AI helps detect anomalies, prioritize response, and support predictive maintenance.</p>
+      </div>
+      <div class="ai-func">
+        <h4>Energy</h4>
+        <p>AI helps manage floor-by-floor energy behavior based on occupancy and environmental conditions.</p>
+      </div>
+      <div class="ai-func">
+        <h4>Asset Intelligence</h4>
+        <p>AI helps forecast trends and support better strategic decisions.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="sect">
+    <div class="sect-label">Responsible Deployment</div>
+    <h2>Designed for <em>governed deployment</em>.</h2>
+    <p class="body-copy" style="max-width:640px;">Mixie Realty is built to support structured data use, operational visibility, and human-directed control. The goal is not to replace judgment, but to improve clarity, speed, and quality of action across the real estate lifecycle.</p>
+    <div class="trust-grid" style="margin-top:2.5rem;">
+      <div class="trust-item">
+        <h4>Governed Intelligence</h4>
+        <p>AI is applied to real workflows, real operational systems, and real decision support — not as a cosmetic layer.</p>
+      </div>
+      <div class="trust-item">
+        <h4>Connected Data</h4>
+        <p>Digital models, user behavior, building telemetry, workflow activity, and operational signals feed a more useful intelligence environment.</p>
+      </div>
+      <div class="trust-item">
+        <h4>Human-Directed Control</h4>
+        <p>Users remain in control of the decisions that matter most, with AI supporting judgment and automation where it adds value.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="final-cta">
+    <h2>See how Mixie Realty applies AI in context.</h2>
+    <div class="cta-row">
+      <a class="btn-primary" href="javascript:void(0)" onclick="showPage('contact')">Request an AI Platform Walkthrough</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     IN ACTION PAGE
+══════════════════════════════════ -->
+<section id="inaction">
+  <div class="page-hero">
+    <div class="eyebrow">In Action</div>
+    <h1>See Mixie Realty in <em>real operating scenarios</em>.</h1>
+    <p class="sub">Explore how AI-driven visualization, digital twins, and operational intelligence work across development, communities, and commercial assets.</p>
+  </div>
+
+  <div class="sect">
+    <div class="scenarios" style="grid-template-columns: 1fr;">
+      <div class="scenario" style="padding:2.5rem;">
+        <div class="eyebrow" style="margin-bottom:1rem;">01</div>
+        <h3 style="font-size:1.2rem;margin-bottom:0.7rem;">Configurable Pre-Sales for Developers</h3>
+        <p class="body-copy">Show multiple building types, plans, packages, and upgrades in one buyer-ready environment.</p>
+        <div class="ai-tag" style="margin-top:1.2rem;">AI in Action</div>
+        <p class="ai-copy" style="margin-top:0.4rem;">AI highlights relevant options and improves sales-path efficiency.</p>
+        <button class="in-action-link" style="margin-top:1.2rem;" onclick="showPage('builders')">Explore Builders & Developers</button>
+      </div>
+      <div class="scenario" style="padding:2.5rem;">
+        <div class="eyebrow" style="margin-bottom:1rem;">02</div>
+        <h3 style="font-size:1.2rem;margin-bottom:0.7rem;">Residential Community Intelligence</h3>
+        <p class="body-copy">Coordinate amenities, services, infrastructure, and resident experience in one digital layer.</p>
+        <div class="ai-tag" style="margin-top:1.2rem;">AI in Action</div>
+        <p class="ai-copy" style="margin-top:0.4rem;">AI supports service prioritization and community optimization.</p>
+        <button class="in-action-link" style="margin-top:1.2rem;" onclick="showPage('residential')">Explore Residential Communities</button>
+      </div>
+      <div class="scenario" style="padding:2.5rem;">
+        <div class="eyebrow" style="margin-bottom:1rem;">03</div>
+        <h3 style="font-size:1.2rem;margin-bottom:0.7rem;">Commercial Building Intelligence</h3>
+        <p class="body-copy">Manage occupancy, comfort, energy, and maintenance with more precision.</p>
+        <div class="ai-tag" style="margin-top:1.2rem;">AI in Action</div>
+        <p class="ai-copy" style="margin-top:0.4rem;">AI helps tune systems and identify cost-saving opportunities.</p>
+        <button class="in-action-link" style="margin-top:1.2rem;" onclick="showPage('commercial')">Explore Commercial Buildings</button>
+      </div>
+      <div class="scenario" style="padding:2.5rem;">
+        <div class="eyebrow" style="margin-bottom:1rem;">04</div>
+        <h3 style="font-size:1.2rem;margin-bottom:0.7rem;">Digital Twin Monitoring</h3>
+        <p class="body-copy">Create a live operational layer across property systems and sensors.</p>
+        <div class="ai-tag" style="margin-top:1.2rem;">AI in Action</div>
+        <p class="ai-copy" style="margin-top:0.4rem;">AI detects anomalies and supports earlier intervention.</p>
+        <button class="in-action-link" style="margin-top:1.2rem;" onclick="showPage('platform')">Explore Digital Twins on the Platform</button>
+      </div>
+      <div class="scenario" style="padding:2.5rem;">
+        <div class="eyebrow" style="margin-bottom:1rem;">05</div>
+        <h3 style="font-size:1.2rem;margin-bottom:0.7rem;">Transaction Workflow Support</h3>
+        <p class="body-copy">Create more visibility from inquiry through agreement.</p>
+        <div class="ai-tag" style="margin-top:1.2rem;">AI in Action</div>
+        <p class="ai-copy" style="margin-top:0.4rem;">AI helps reduce process friction and improve responsiveness.</p>
+        <button class="in-action-link" style="margin-top:1.2rem;" onclick="showPage('platform')">Explore Sales Intelligence</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="final-cta">
+    <h2>Book a guided Mixie Realty walkthrough.</h2>
+    <div class="cta-row">
+      <a class="btn-primary" href="javascript:void(0)" onclick="showPage('contact')">Schedule a Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     CONTACT PAGE
+══════════════════════════════════ -->
+<section id="contact">
+  <div class="page-hero">
+    <div class="eyebrow">Contact</div>
+    <h1>Let's design the right Mixie Realty <em>deployment</em> for your asset.</h1>
+    <p class="sub">Tell us what you are building, operating, or optimizing. We'll map the right Mixie Realty use case for your team.</p>
+  </div>
+
+  <div class="sect">
+    <p class="body-copy" style="max-width:580px;">Mixie Realty supports builders, developers, residential communities, commercial buildings, owners, operators, and property teams looking to bring more intelligence into visualization, operations, and asset performance.</p>
+    <div class="form-wrap">
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Your full name">
+        </div>
+        <div class="form-field">
+          <label for="email">Work Email</label>
+          <input type="email" id="email" placeholder="you@company.com">
+        </div>
+        <div class="form-field">
+          <label for="company">Company</label>
+          <input type="text" id="company" placeholder="Company name">
+        </div>
+        <div class="form-field">
+          <label for="role">Role</label>
+          <input type="text" id="role" placeholder="Your role or title">
+        </div>
+        <div class="form-field">
+          <label for="assettype">Asset Type</label>
+          <select id="assettype">
+            <option value="" disabled selected>Select asset type</option>
+            <option>Residential Development</option>
+            <option>Residential Community</option>
+            <option>Commercial Building</option>
+            <option>Mixed-Use Asset</option>
+            <option>Portfolio / Multiple Assets</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="usecase">Use Case</label>
+          <select id="usecase">
+            <option value="" disabled selected>Select use case</option>
+            <option>Visualization & Configuration</option>
+            <option>Pre-Sales Acceleration</option>
+            <option>Digital Twins</option>
+            <option>Unified Property Operations</option>
+            <option>AI Energy Management</option>
+            <option>Asset Intelligence</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell us about your asset or project…"></textarea>
+        </div>
+        <div class="form-field full">
+          <button class="btn-primary" style="width:100%;text-align:center;font-size:0.75rem;padding:1rem;" onclick="handleSubmit()">Request a Demo</button>
+        </div>
+      </div>
+      <p class="form-support">Looking for a builder/developer, residential community, or commercial building deployment? Use the form above and the team will route you accordingly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo" style="display:flex;align-items:center;"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="footer-logo-svg" width="55" height="30" style="display:block;" viewBox="0 0 528.573 286.896"><defs><linearGradient id="lg-footer" x1="0.144" y1="1" x2="0.974" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#ff6501"></stop><stop offset="1" stop-color="#fc0"></stop></linearGradient></defs><g id="fg5049" data-name="Group 5049" transform="translate(0 0)"><path id="Path_19044" data-name="Path 19044" d="M-476.723-120.286l-46.2,35.526-46.2-35.526L-594.8-140V3.746h25.669V-87.841l25.258,19.3,20.946,16.223,20.946-16.223,25.258-19.3V3.746h25.669V-140ZM-404.85,3.746V-140h-25.669V3.746Zm215.413,0V-140h-25.669V3.746Zm59.347-118.077H-80.6L-66.226-140H-130.09A38.737,38.737,0,0,0-168.7-101.189v66.123A38.737,38.737,0,0,0-130.09,3.746h62.837L-80.6-21.923h-49.49a13.235,13.235,0,0,1-13.142-13.142V-62.172h45.177V-87.841h-45.177v-13.348A13.235,13.235,0,0,1-130.09-114.331Z" transform="translate(594.8 171.83)" fill="#ffffff"></path><g id="fg5048" data-name="Group 5048" transform="translate(213.463 31.687)"><path id="Path_19045" data-name="Path 19045" d="M470.054-293.563C461.635-281.755,448.9-261.836,448.8-260.4c-.1,1.848,3.7,8.625,18.071,32.343l8.009,13.142h23c12.629,0,23-.205,23-.513s-2.362-4.312-5.236-9.035c-2.978-4.62-6.058-9.857-7.085-11.5-2.054-3.491-16.839-27.62-22.589-36.963-2.053-3.388-6.058-9.754-8.727-14.169C474.469-291.407,472-295,471.7-295A3.2,3.2,0,0,0,470.054-293.563Z" transform="translate(-385.449 358.935)" fill="#ffffff"></path><path id="Path_19046" data-name="Path 19046" d="M388.872-356.522c4.723,7.906,24.95,40.865,28.133,45.9l2.978,4.826L432-318.327c6.571-6.879,13.04-13.553,14.375-14.888l2.259-2.362-6.571-10.473c-3.594-5.75-9.188-15.2-9.125-15.234-.007-.019.089.141-23.321.141H386.1Z" transform="translate(-386.1 361.285)" fill="#ffffff"></path></g><path id="Path_19047" data-name="Path 19047" d="M582.865-388.285c-4.415.616-21.151,5.134-30.289,8.111-11.808,4-37.169,16.839-50.208,25.566-18.482,12.321-29.981,22.075-49.387,41.481a445.5,445.5,0,0,0-70.641,91.689L377-212.4h49.9l3.491-7.5c15.5-32.651,36.039-65.918,56.266-90.765,20.432-25.156,43.432-46.1,66.739-60.579,7.906-4.928,25.669-13.861,31.316-15.607,2.054-.719,3.8-1.437,3.8-1.746C588.512-389,588.1-389,582.865-388.285Z" transform="translate(-172.881 388.87)" fill="url(#lg-footer)"></path></g><path id="Path_21922" data-name="Path 21922" d="M-216.45-30.06-196.47,0h12.87l-21.42-30.06ZM-229.5-63V0h10.62V-63Zm6.3,9.18h12.69a14.989,14.989,0,0,1,6.39,1.26,9.954,9.954,0,0,1,4.23,3.6,10.3,10.3,0,0,1,1.53,5.76,10.358,10.358,0,0,1-1.53,5.715,9.558,9.558,0,0,1-4.23,3.6,15.468,15.468,0,0,1-6.39,1.215H-223.2v8.82h13.14a27.313,27.313,0,0,0,11.97-2.43,18.861,18.861,0,0,0,7.875-6.84,18.719,18.719,0,0,0,2.835-10.35,18.5,18.5,0,0,0-2.835-10.305,18.974,18.974,0,0,0-7.875-6.8A27.314,27.314,0,0,0-210.06-63H-223.2ZM-158.76.9a25.135,25.135,0,0,0,12.33-2.835,22.525,22.525,0,0,0,8.46-8.415l-8.46-3.33a12.455,12.455,0,0,1-4.86,4.95,14.445,14.445,0,0,1-7.02,1.62,11.893,11.893,0,0,1-6.39-1.62,10.362,10.362,0,0,1-4.005-4.77,17.679,17.679,0,0,1-1.3-7.56,18.2,18.2,0,0,1,1.395-7.56,10.527,10.527,0,0,1,3.96-4.68,11.483,11.483,0,0,1,6.255-1.62,10.366,10.366,0,0,1,5.355,1.35,9.5,9.5,0,0,1,3.6,3.78,12.007,12.007,0,0,1,1.3,5.76,4.781,4.781,0,0,1-.315,1.53,12.728,12.728,0,0,1-.585,1.44l2.97-4.14h-27.99v6.75h36.36q0-.36.045-1.17t.045-1.53a24.635,24.635,0,0,0-2.43-11.385,16.811,16.811,0,0,0-7.065-7.245A23.16,23.16,0,0,0-158.31-42.3a23.482,23.482,0,0,0-11.43,2.655,18.5,18.5,0,0,0-7.515,7.515A23.482,23.482,0,0,0-179.91-20.7,23.613,23.613,0,0,0-177.3-9.36a18.574,18.574,0,0,0,7.425,7.56A22.34,22.34,0,0,0-158.76.9Zm36.63-13.77a5.663,5.663,0,0,1,.945-3.33,6.16,6.16,0,0,1,2.835-2.115,13.4,13.4,0,0,1,4.95-.765,24.132,24.132,0,0,1,6.66.9,19.441,19.441,0,0,1,5.94,2.88v-4.95a11.336,11.336,0,0,0-2.79-2.2,21.173,21.173,0,0,0-5-2.115,25.171,25.171,0,0,0-7.155-.9q-7.74,0-11.97,3.555a11.873,11.873,0,0,0-4.23,9.585,12.684,12.684,0,0,0,1.98,7.2,12.533,12.533,0,0,0,5.31,4.5A17.036,17.036,0,0,0-117.45.9a19.9,19.9,0,0,0,7.065-1.305,13.8,13.8,0,0,0,5.76-4.005,9.929,9.929,0,0,0,2.295-6.66l-1.44-5.4a9.805,9.805,0,0,1-1.44,5.4,9.678,9.678,0,0,1-3.825,3.465A11.627,11.627,0,0,1-114.39-6.39a10.478,10.478,0,0,1-4-.72,5.9,5.9,0,0,1-2.745-2.205A6.26,6.26,0,0,1-122.13-12.87Zm-3.06-17.73q.99-.63,2.79-1.575a20.844,20.844,0,0,1,4.365-1.62,21.32,21.32,0,0,1,5.445-.675,16.171,16.171,0,0,1,3.51.36,8.307,8.307,0,0,1,2.835,1.17,5.314,5.314,0,0,1,1.845,2.07,7.246,7.246,0,0,1,.63,3.24V0h9.54V-29.52a11.207,11.207,0,0,0-2.205-7.02,13.5,13.5,0,0,0-6.165-4.365,25.506,25.506,0,0,0-9-1.485,29.7,29.7,0,0,0-10.26,1.62,44.53,44.53,0,0,0-7.29,3.33Zm42.3-39.6V0h9.81V-70.2Zm16.38,28.8v8.55h23.49V-41.4Zm7.02-14.4V0h9.54V-55.8ZM.27-41.4H-10.17L-23.13-8.91l4.59.27L-31.77-41.4H-42.93L-26.19-4.86-37.08,19.8h10.35Z" transform="translate(524.5 267.096)" fill="#ffffff"></path></svg></div>
+  <div class="footer-links">
+    <a href="javascript:void(0)" onclick="showPage('home')">Home</a>
+    <a href="javascript:void(0)" onclick="showPage('platform')">Platform</a>
+    <a href="javascript:void(0)" onclick="showPage('who')">Who We Serve</a>
+    <a href="javascript:void(0)" onclick="showPage('ai')">AI Foundation</a>
+    <a href="javascript:void(0)" onclick="showPage('inaction')">In Action</a>
+    <a href="javascript:void(0)" onclick="showPage('builders')">Builders & Developers</a>
+    <a href="javascript:void(0)" onclick="showPage('residential')">Residential Communities</a>
+    <a href="javascript:void(0)" onclick="showPage('commercial')">Commercial Buildings</a>
+    <a href="javascript:void(0)" onclick="showPage('contact')">Contact</a>
+  </div>
+  <p class="footer-copy">© 2026 Mixie Realty. All rights reserved.</p>
+</footer>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('section').forEach(function(s) { s.classList.remove('active'); });
+    var target = document.getElementById(id);
+    if (target) target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    closeMob();
+    document.querySelectorAll('.nav-links a').forEach(function(a) {
+      a.classList.remove('active');
+      var oc = a.getAttribute('onclick') || '';
+      if (oc.indexOf("'" + id + "'") !== -1) a.classList.add('active');
+    });
+    return false;
+  }
+
+  function toggleModule(el) {
+    el.classList.toggle('open');
+    var toggle = el.querySelector('.module-toggle');
+    toggle.textContent = el.classList.contains('open') ? '−' : '+';
+  }
+
+  document.getElementById('hamburger').addEventListener('click', function() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  function closeMob() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  function handleSubmit() {
+    var name  = document.getElementById('name').value;
+    var email = document.getElementById('email').value;
+    if (!name || !email) {
+      alert('Please fill in your name and email to proceed.');
+      return;
+    }
+    alert('Thank you, ' + name + '. Your demo request has been submitted. The Mixie Realty team will be in touch shortly.');
+    ['name','email','company','role','message'].forEach(function(fid) {
+      document.getElementById(fid).value = '';
+    });
+    document.getElementById('assettype').selectedIndex = 0;
+    document.getElementById('usecase').selectedIndex = 0;
+  }
+
+  document.addEventListener('click', function(e) {
+    var a = e.target.closest('a');
+    if (a) {
+      var h = a.getAttribute('href');
+      if (h === '#' || h === 'javascript:void(0)') e.preventDefault();
+    }
+  });
+</script>
+</body>
+</html>
